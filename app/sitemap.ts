@@ -50,6 +50,7 @@ const STATIC_ROUTES: { route: string; sources: string[] }[] = [
   { route: "/contact", sources: ["app/contact/page.tsx"] },
   { route: "/evolusa", sources: ["app/evolusa/page.tsx"] },
   { route: "/belong", sources: ["app/belong/page.tsx"] },
+  { route: "/owner-statements", sources: ["app/owner-statements/page.tsx"] },
   { route: "/real-group-entertainment", sources: ["app/real-group-entertainment/page.tsx"] },
 ];
 

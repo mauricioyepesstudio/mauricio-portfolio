@@ -39,6 +39,18 @@ const ventures = [
     accent: "#b08d57",
     logo: null,
   },
+  {
+    name: "Owner Statements",
+    status: "Prototype",
+    tagline: "Owner statements, without changing systems.",
+    description:
+      "A bilingual owner-statement portal for small South Florida property managers. It reads the Excel and PDF files they already use, matches every line to its unit, holds differences in review, and publishes approved numbers owners read in English or Spanish. Live demo uses sample data only.",
+    proof: null,
+    href: "/owner-statements",
+    external: "https://homelab-lenovo.taild270b9.ts.net:10000/",
+    accent: "#0f766e",
+    logo: null,
+  },
 ];
 
 export default function RGEVentures() {
