@@ -58,6 +58,23 @@ try {
   await page.goto(origin, { waitUntil: "domcontentloaded" });
   assert.equal(await page.locator('main a[href="/services"]').count(), 1);
   await page.close();
+  // Oferta fundador en español: precio, CTA de WhatsApp y tema preseleccionado en contacto.
+  for (const width of [360, 1440]) {
+    const offer = await browser.newPage({ viewport: { width, height: 1000 }, reducedMotion: "reduce" });
+    await offer.route("**/api/**", r => r.abort());
+    assert.equal((await offer.goto(origin + "/arranque", { waitUntil: "networkidle" })).status(), 200);
+    assert.equal(await offer.locator("h1").count(), 1);
+    assert.equal(await offer.locator('[lang="es"]').count(), 1);
+    assert.ok((await offer.locator("main").innerText()).includes("$840"));
+    assert.equal(await offer.locator('a[href^="https://wa.me/17543675068"]').count(), 1);
+    assert.ok(await offer.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await offer.getByRole("link", { name: "Prefiero el formulario" }).click();
+    await offer.waitForURL(/\/contact\?topic=arranque$/);
+    await offer.locator("form").waitFor();
+    await offer.waitForFunction(() => document.querySelector("#topic")?.value === "arranque");
+    await offer.close();
+  }
+  assert.equal(xml.split("/arranque</loc>").length - 1, 1);
   console.log("Campaign menu + section order, home discovery and sitemap PASS");
 } finally {
   await browser?.close();
