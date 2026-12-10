@@ -44,6 +44,7 @@ const STATIC_ROUTES: { route: string; sources: string[] }[] = [
   { route: "/portfolio", sources: ["app/portfolio/page.tsx", "lib/projects"] },
   { route: "/building", sources: ["app/building/page.tsx", "lib/studio-projects.ts", "lib/studio-systems.ts", "lib/studio-creative.ts"] },
   { route: "/services", sources: ["app/services/page.tsx", "lib/services.ts"] },
+  { route: "/arranque", sources: ["app/arranque/page.tsx"] },
   { route: "/lead-automation", sources: ["app/lead-automation/page.tsx"] },
   { route: "/about", sources: ["app/about/page.tsx"] },
   { route: "/resume", sources: ["app/resume/page.tsx", "public/resume.pdf"] },

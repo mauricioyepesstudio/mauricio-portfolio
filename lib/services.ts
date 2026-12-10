@@ -82,6 +82,7 @@ export const pilotProgram = {
 
 export const contactTopics = [
   { id: "pilot", label: "Pilot program (no fee)" },
+  { id: "arranque", label: "Arranque fundador ($840)" },
   ...engagementPlans.map(plan => ({ id: plan.id, label: `${plan.title} plan` })),
   ...serviceAreas.map(area => ({ id: area.id, label: area.title })),
   { id: "other", label: "Something else / a job opportunity" },
