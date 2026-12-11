@@ -2,11 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
-import { serviceAreas, engagementPlans, pilotProgram, contactHref, type Package } from "@/lib/services";
+import { serviceAreas, engagementPlans, founderOffer, contactHref, type Package } from "@/lib/services";
 
 export const metadata = pageMetadata({
   title: "Services & Development Plans",
-  description: "Start, renew or run your business with Mauricio Yepes and Real Group Entertainment: four packages for brand, websites, apps and monthly marketing, shown with real work. Pilot projects now open at no fee.",
+  description: "Start, renew or run your business with Mauricio Yepes and Real Group Entertainment: four packages for brand, websites, apps and monthly marketing, shown with real work. Founder launch: $840 for the first 3 businesses.",
   path: "/services",
 });
 
@@ -75,13 +75,13 @@ export default function ServicesPage() {
         <Link href="/lead-automation" className={`mt-6 inline-flex min-h-11 items-center gap-3 border-b border-gold py-2 font-semibold text-paper hover:text-gold ${focus}`}>Explore lead automation <ArrowUpRight size={18} aria-hidden="true" /></Link>
       </section>
 
-      <section id="pilot" aria-labelledby="pilot-heading" className="mt-20 flex flex-col gap-4 border border-gold/60 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+      <section id="founder" aria-labelledby="founder-heading" className="mt-20 flex scroll-mt-28 flex-col gap-4 border border-gold/60 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
         <div>
-          <h2 id="pilot-heading" className="text-2xl font-semibold text-paper">Pilot projects at no fee</h2>
-          <p className="mt-2 max-w-xl text-base leading-7 text-bone">A few spots while we test every step with real businesses. You only cover approved third-party costs.</p>
+          <h2 id="founder-heading" className="text-2xl font-semibold text-paper">{founderOffer.title}</h2>
+          <p className="mt-2 max-w-xl text-base leading-7 text-bone">{founderOffer.summary}</p>
         </div>
-        <Link href={contactHref("pilot")} className={ctaClass + " shrink-0 self-start sm:self-auto"}>
-          {pilotProgram.cta} <ArrowUpRight size={18} aria-hidden="true" />
+        <Link href={founderOffer.href} className={ctaClass + " shrink-0 self-start sm:self-auto"}>
+          {founderOffer.cta} <ArrowUpRight size={18} aria-hidden="true" />
         </Link>
       </section>
 

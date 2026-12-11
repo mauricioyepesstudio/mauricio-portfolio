@@ -21,7 +21,7 @@ const cases = [
   { name: "HTTP-500", status: 500, body: '{"success":true}' },
   { name: "confirmed", body: '{"success":true}', confirmed: true },
 ];
-const draft = { name: "QA Draft", email: "draft@example.invalid", company: "QA only", budget: "5k-15k", topic: "pilot", message: "This is an intercepted browser test, never send it." };
+const draft = { name: "QA Draft", email: "draft@example.invalid", company: "QA only", budget: "5k-15k", topic: "arranque", message: "This is an intercepted browser test, never send it." };
 const results = [];
 let browser;
 let observedWrites = 0;
