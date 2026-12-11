@@ -33,7 +33,7 @@ try {
     assert.ok(await page.locator("main").evaluate(e => e.scrollWidth <= innerWidth));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.equal(await page.locator('section[aria-labelledby="capabilities-heading"] a[href^="/contact?topic="]').count(), 10);
-    assert.equal(await page.locator('section[aria-labelledby="pilot-heading"] a[href="/contact?topic=pilot"]').count(), 1);
+    assert.equal(await page.locator('section[aria-labelledby="founder-heading"] a[href="/arranque"]').count(), 1);
     const cta = page.getByRole("link", { name: "Discuss a launch" });
     await cta.click();
     await page.waitForURL(/\/contact\?topic=start$/);
