@@ -27,6 +27,50 @@ const steps = [
   ["Entrega", "Tú apruebas", "Nada se publica sin tu visto bueno. Te dejamos todo en tus cuentas."],
 ] as const;
 
+// Preguntas frecuentes: salen de esta misma página y de las respuestas tipo aprobadas
+// (portafolio/servicio-ia/respuestas-listas-2026-11-30.md). Sin cifras ni promesas nuevas.
+const faqs = [
+  [
+    "¿Tengo que pagar algo cada mes?",
+    "No. El Arranque es un solo pago. Si después quieres que manejemos tu publicidad cada mes, eso se cotiza aparte y es opcional.",
+  ],
+  [
+    "¿El precio incluye lo que se gasta en anuncios?",
+    "No. El presupuesto de anuncios lo pagas directo a Meta, desde tu propia cuenta. Dominio, hosting y otras herramientas se cotizan por separado.",
+  ],
+  [
+    "¿Qué necesitan de mí para empezar?",
+    "Tu logo (o una foto de tu letrero), unas cuantas fotos de tu negocio y acceso a tu página de Facebook. Con eso empezamos el diagnóstico.",
+  ],
+  [
+    "¿Se publica algo sin que yo lo apruebe?",
+    "No. Revisas la página, las piezas y la campaña antes de que salgan, y todo queda en tus propias cuentas.",
+  ],
+  [
+    "¿Me garantizan clientes nuevos?",
+    "No prometemos cifras. Los resultados dependen de tu negocio, tu oferta y tu presupuesto. Lo que sí te entregamos es todo montado y medido para que veas qué funciona.",
+  ],
+  [
+    "¿Hacen también rediseño de marca, SEO u otros servicios sueltos?",
+    "Sí, pero no tienen precio fijo: se cotizan en una llamada según lo que necesites.",
+  ],
+  [
+    "¿A nombre de quién sale la factura?",
+    "De Real Group Entertainment LLC, la empresa detrás de Real Group Studio.",
+  ],
+] as const;
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: "es",
+  mainEntity: faqs.map(([question, answer]) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+
 const whatsapp = `https://wa.me/17543675068?text=${encodeURIComponent("Hola, quiero saber más del Arranque fundador de $840.")}`;
 const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold";
 
@@ -94,6 +138,29 @@ export default function ArranquePage() {
         <Link href="/portfolio" className={`mt-6 inline-flex min-h-11 items-center gap-2 border-b border-gold font-semibold text-paper hover:text-gold ${focus}`}>
           Ver el trabajo <ArrowRight size={17} aria-hidden="true" />
         </Link>
+      </section>
+
+      <section aria-labelledby="faq-heading" className="mt-20 border-t border-line pt-12">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+        <h2 id="faq-heading" className="font-serif text-3xl text-paper sm:text-4xl">Preguntas frecuentes</h2>
+        <div className="mt-8 max-w-3xl">
+          {faqs.map(([question, answer]) => (
+            <details key={question} className="group border-b border-line">
+              <summary className={`flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg font-semibold text-paper marker:hidden [&::-webkit-details-marker]:hidden ${focus}`}>
+                {question}
+                <span aria-hidden="true" className="shrink-0 text-2xl leading-none text-gold transition-transform group-open:rotate-45 motion-reduce:transition-none">+</span>
+              </summary>
+              <p className="pb-6 leading-7 text-bone">{answer}</p>
+            </details>
+          ))}
+        </div>
+        <p className="mt-8 text-bone">
+          ¿Otra pregunta?{" "}
+          <Link href={contactHref("arranque")} className={`border-b border-gold text-paper hover:text-gold ${focus}`}>
+            Escríbenos por el formulario
+          </Link>
+          .
+        </p>
       </section>
 
       <p className="mt-16 max-w-3xl border-l-2 border-gold pl-5 text-sm leading-7 text-bone">
