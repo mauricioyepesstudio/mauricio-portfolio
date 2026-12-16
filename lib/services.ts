@@ -69,19 +69,16 @@ export const engagementPlans: readonly Package[] = [
   },
 ];
 
-export const pilotProgram = {
-  title: "Pilot program",
-  summary: "We are opening a small number of pilot projects at no fee while we test every step of how we work, from the first message to the final handover.",
-  items: [
-    "No fee for our work during the pilot",
-    "Third-party costs, such as domains, ad spend or subscriptions, only with your written approval",
-    "A clear scope, timeline and handover agreed before work begins",
-  ],
-  cta: "Apply for the pilot",
+// Replaces the no-fee pilot (m-076): the paid founder offer lives at /arranque.
+// Prices must match app/arranque/page.tsx and plan-de-venta.md.
+export const founderOffer = {
+  title: "Founder launch: $840 for the first 3 businesses",
+  summary: "A page that captures customers, a reviewed Google profile, 12 branded pieces and a ready Meta campaign. One payment of $1,200; $840 for the first three businesses. Ad spend is separate.",
+  cta: "See the founder launch",
+  href: "/arranque",
 } as const;
 
 export const contactTopics = [
-  { id: "pilot", label: "Pilot program (no fee)" },
   { id: "arranque", label: "Arranque fundador ($840)" },
   ...engagementPlans.map(plan => ({ id: plan.id, label: `${plan.title} plan` })),
   ...serviceAreas.map(area => ({ id: area.id, label: area.title })),
