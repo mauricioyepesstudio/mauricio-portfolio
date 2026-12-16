@@ -68,6 +68,15 @@ try {
     assert.ok((await offer.locator("main").innerText()).includes("$840"));
     assert.equal(await offer.locator('a[href^="https://wa.me/17543675068"]').count(), 1);
     assert.ok(await offer.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    assert.equal(await offer.locator("#faq-heading").count(), 1);
+    assert.equal(await offer.locator("details > summary").count(), 7);
+    const faqLd = await offer.locator('script[type="application/ld+json"]').evaluateAll(nodes =>
+      nodes.map(n => JSON.parse(n.textContent || "{}")).find(d => d["@type"] === "FAQPage"));
+    assert.equal(faqLd?.mainEntity?.length, 7);
+    const faqText = await offer.locator("#faq-heading").locator("..").innerText();
+    assert.ok(!/\$\d/.test(faqText), "FAQ must not add prices");
+    await offer.locator("details > summary").first().click();
+    assert.ok(await offer.locator("details").first().evaluate(d => d.open));
     await offer.getByRole("link", { name: "Prefiero el formulario" }).click();
     await offer.waitForURL(/\/contact\?topic=arranque$/);
     await offer.locator("form").waitFor();
