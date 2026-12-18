@@ -29,6 +29,12 @@ export default function Footer() {
                 </Link>
               </li>
               <li><Link href="/services" className="text-bone hover:text-paper transition-colors">Services & Plans</Link></li>
+              {/* Paid founder offer (m-076): reachable from every page, not only /services. */}
+              <li>
+                <Link href="/arranque" className="text-bone hover:text-paper transition-colors">
+                  Founder launch · $840
+                </Link>
+              </li>
               <li>
                 <Link href="/about" className="text-bone hover:text-paper transition-colors">
                   About
