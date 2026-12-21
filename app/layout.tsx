@@ -25,11 +25,11 @@ const instrument = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Real Group Entertainment — Mauricio Yepes Creative Agency",
+    default: "Real Group Entertainment — 360 Marketing Agency in Miami",
     template: "%s — Real Group Entertainment",
   },
   description:
-    "Real Group Entertainment is Mauricio Yepes' Miami-based full-service creative agency — video, graphic design, web development, and photography — with 12+ years directing brands, plus the team behind two of our own live products, EVOLUSA and BELONG.",
+    "Real Group Entertainment is a 360 marketing agency in Miami: branding, content, websites, ads, customer care and follow-up in English and Spanish.",
   keywords: [
     "Real Group Entertainment",
     "Creative Agency Miami",
@@ -53,9 +53,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: SITE_URL,
-    title: "Real Group Entertainment — Mauricio Yepes Creative Agency",
+    title: "Real Group Entertainment — 360 Marketing Agency in Miami",
     description:
-      "Full-service creative agency — video, graphic design, web development, photography — led by Mauricio Yepes, plus the team behind EVOLUSA and BELONG.",
+      "360 marketing agency in Miami: branding, content, websites, ads, customer care and follow-up ES/EN.",
     siteName: "Real Group Entertainment",
     images: [
       {
@@ -68,9 +68,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Real Group Entertainment — Mauricio Yepes Creative Agency",
+    title: "Real Group Entertainment — 360 Marketing Agency in Miami",
     description:
-      "Full-service creative agency — video, graphic design, web development, photography — led by Mauricio Yepes, plus the team behind EVOLUSA and BELONG.",
+      "360 marketing agency in Miami: branding, content, websites, ads, customer care and follow-up ES/EN.",
     images: ["/images/rge-og.png"],
   },
   robots: {

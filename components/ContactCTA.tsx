@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Reveal from "./Reveal";
 
 export default function ContactCTA() {
@@ -12,16 +11,18 @@ export default function ContactCTA() {
             <span className="font-serif italic text-gold">grow</span>?
           </h2>
           <p className="text-bone text-lg mt-8 max-w-xl mx-auto">
-            Available for select creative direction, branding, and campaign
-            engagements — remote or on-site across the United States.
+            Agencia de marketing 360 en Miami: marca, contenido, web, pauta,
+            atención y seguimiento ES/EN.
           </p>
           <div className="mt-10 flex justify-center">
-            <Link
-              href="/contact"
+            <a
+              href="https://wa.me/17866041733?text=MARCA"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center bg-paper text-ink px-8 py-4 rounded-full text-sm font-medium tracking-wide hover:bg-gold transition-colors duration-300"
             >
-              Start a Conversation
-            </Link>
+              Escríbenos MARCA — WhatsApp +1 786 604 1733
+            </a>
           </div>
         </Reveal>
       </div>

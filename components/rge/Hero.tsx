@@ -59,26 +59,24 @@ export default function RGEHero() {
                 variants={line}
                 className="inline-flex max-w-full items-center gap-2 rounded-full border border-line px-4 py-2 text-center text-xs uppercase tracking-[0.2em] sm:tracking-[0.3em] text-bone"
               >
-                Miami • Full-Service Agency
+                Miami • 360 Marketing Agency
               </motion.span>
 
               <motion.h1
                 variants={line}
                 className="text-5xl sm:text-6xl md:text-7xl xl:text-8xl font-semibold leading-[0.94] tracking-tight text-paper"
               >
-                Do you need{" "}
-                <span className="font-serif italic text-gold">advertising</span>?
+                Your brand, content, website and{" "}
+                <span className="font-serif italic text-gold">ads</span>. One team.
               </motion.h1>
 
               <motion.p
                 variants={line}
                 className="max-w-xl text-base sm:text-lg leading-7 sm:leading-8 text-bone"
               >
-                Real Group Entertainment is a full-service creative agency —
-                video, graphic design, web development, and photography —
-                led by Mauricio Yepes, plus the team behind two of our own
-                live products, EVOLUSA and BELONG. Real work, real clients,
-                real craft.
+                Real Group Entertainment is a 360 marketing agency in Miami:
+                branding, content, websites, ads, customer care and follow-up
+                in English and Spanish.
               </motion.p>
 
               <motion.div
@@ -86,16 +84,18 @@ export default function RGEHero() {
                 className="flex flex-col sm:flex-row gap-4 pt-4"
               >
                 <a
-                  href="#services"
+                  href="https://wa.me/17866041733?text=MARCA"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="rounded-full bg-paper px-8 py-4 text-sm font-medium text-black transition hover:scale-105"
                 >
-                  Our Services
+                  Escríbenos MARCA — WhatsApp +1 786 604 1733
                 </a>
                 <a
-                  href="tel:+17543675068"
+                  href="#services"
                   className="rounded-full border border-line px-8 py-4 text-sm font-medium text-paper transition hover:border-paper"
                 >
-                  754 367 5068
+                  Our Services
                 </a>
               </motion.div>
             </motion.div>
@@ -124,18 +124,18 @@ export default function RGEHero() {
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-10">
               <div>
                 <h3 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-paper">
-                  20+
+                  12+
                 </h3>
                 <p className="mt-3 text-sm uppercase tracking-[0.3em] text-bone">
-                  Years Creative Craft
+                  Years of Experience
                 </p>
               </div>
               <div>
                 <h3 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-paper">
-                  4
+                  5
                 </h3>
                 <p className="mt-3 text-sm uppercase tracking-[0.3em] text-bone">
-                  Service Lines
+                  Service Lines: Brand · Content · Web · Ads · Care
                 </p>
               </div>
               <div>
@@ -148,10 +148,10 @@ export default function RGEHero() {
               </div>
               <div>
                 <h3 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-paper">
-                  $25
+                  ES/EN
                 </h3>
                 <p className="mt-3 text-sm uppercase tracking-[0.3em] text-bone">
-                  Per Real Connection, Proven
+                  Customer Care & Follow-Up
                 </p>
               </div>
             </div>
