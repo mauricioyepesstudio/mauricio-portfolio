@@ -1,7 +1,13 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { ArrowUpRight } from "lucide-react";
-import { serviceAreas } from "@/lib/services";
+const serviceAreas = [
+  { title: "Branding", summary: "Identity, positioning and a brand system your business can actually use." },
+  { title: "Content", summary: "Social content, reels and campaigns with one clear message." },
+  { title: "Websites", summary: "Websites and landing pages with a clear next step for your client." },
+  { title: "Ads", summary: "Meta and Google campaigns measured by messages, calls and clients." },
+  { title: "Customer Care & Follow-Up", summary: "WhatsApp attention and follow-up in English and Spanish, so no client is left waiting." },
+] as const;
 
 export default function RGEServices() {
   return (
@@ -10,10 +16,10 @@ export default function RGEServices() {
         <Reveal>
           <p className="eyebrow mb-5">Services</p>
           <h2 className="font-sans text-[clamp(2.4rem,7vw,4rem)] font-semibold leading-[0.98] tracking-[-0.03em] text-paper max-w-3xl">
-            Start, renew<br />or run your business.
+            Branding, content, web, ads<br />and follow-up. One team.
           </h2>
           <p className="mt-6 max-w-2xl text-bone text-lg leading-8">
-            Branding, websites, social media, ads and connected systems for a new business, a brand that needs renewing or a company that wants its marketing handled every month.
+            Real Group Entertainment is a 360 marketing agency in Miami. Everything connected so your business looks professional and sells.
           </p>
         </Reveal>
         <div className="mt-16 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">

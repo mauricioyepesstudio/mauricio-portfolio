@@ -9,10 +9,10 @@ const ventures = [
     status: "Live",
     tagline: "Tu próximo paso.",
     description:
-      "Connects Spanish-speaking immigrants in the U.S. with verified professionals — marketing and business operations live today, notary activating. Real qualified connections, not cold leads.",
-    proof: "$25 per real connection, already charged and collected.",
+      "Connects Spanish-speaking immigrants in the U.S. with professionals with approved profiles, in one guided process in Spanish.",
+    proof: null,
     href: "/evolusa",
-    external: "https://evolusa.vercel.app",
+    external: "https://evolusa.us",
     accent: "#F20D24",
     logo: "/brand/evolusa/EVOLUSA_Profile_1080x1080.png",
   },
