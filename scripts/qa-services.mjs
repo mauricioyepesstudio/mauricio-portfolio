@@ -66,7 +66,10 @@ try {
     assert.equal(await offer.locator("h1").count(), 1);
     assert.equal(await offer.locator('[lang="es"]').count(), 1);
     assert.ok((await offer.locator("main").innerText()).includes("$840"));
-    assert.equal(await offer.locator('a[href^="https://wa.me/17543675068"]').count(), 1);
+    assert.equal(await offer.locator('a[href^="https://wa.me/17866041733?text="]').count(), 1);
+    assert.equal(await offer.locator('a[href^="https://wa.me/17543675068"]').count(), 0);
+    const offerWhatsApp = new URL(await offer.locator('a[href^="https://wa.me/17866041733?text="]').getAttribute("href"));
+    assert.equal(offerWhatsApp.searchParams.get("text"), "Hola, quiero saber más del Arranque fundador de $840.");
     assert.ok(await offer.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.equal(await offer.locator("#faq-heading").count(), 1);
     assert.equal(await offer.locator("details > summary").count(), 7);
