@@ -71,7 +71,7 @@ const faqJsonLd = {
   })),
 };
 
-const whatsapp = `https://wa.me/17543675068?text=${encodeURIComponent("Hola, quiero saber más del Arranque fundador de $840.")}`;
+const whatsapp = `https://wa.me/17866041733?text=${encodeURIComponent("Hola, quiero saber más del Arranque fundador de $840.")}`;
 const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold";
 
 export default function ArranquePage() {
