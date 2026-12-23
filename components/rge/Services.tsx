@@ -14,7 +14,7 @@ export default function RGEServices() {
     <section id="services" className="py-28 md:py-40 border-t border-line">
       <div className="container-px max-w-content mx-auto">
         <Reveal>
-          <p className="eyebrow mb-5">Services</p>
+          <p className="eyebrow mb-5">Qué vendemos · Services</p>
           <h2 className="font-sans text-[clamp(2.4rem,7vw,4rem)] font-semibold leading-[0.98] tracking-[-0.03em] text-paper max-w-3xl">
             Branding, content, web, ads<br />and follow-up. One team.
           </h2>
@@ -33,6 +33,26 @@ export default function RGEServices() {
             </Reveal>
           ))}
         </div>
+        <Reveal delay={0.1}>
+          <div className="mt-16 border-t border-line pt-10 md:flex md:items-end md:justify-between md:gap-12">
+            <div className="max-w-2xl">
+              <p className="text-xs uppercase tracking-[0.2em] text-gold">Piloto · 30 días · $299</p>
+              <h3 className="mt-4 text-2xl font-semibold text-paper">Atención que no duerme</h3>
+              <p className="mt-4 text-base leading-7 text-bone">
+                Atención por WhatsApp en español e inglés, con seguimiento, para que ningún
+                cliente se quede esperando. Empieza con una demo de 10 minutos.
+              </p>
+            </div>
+            <a
+              href="https://wa.me/17866041733?text=MARCA"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex shrink-0 items-center justify-center rounded-full bg-paper px-8 py-4 text-sm font-medium text-black transition hover:scale-105 md:mt-0"
+            >
+              Escríbenos MARCA — WhatsApp
+            </a>
+          </div>
+        </Reveal>
         <Link href="/services" className="mt-14 inline-flex min-h-11 items-center gap-3 border-b border-gold py-3 text-paper hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold">
           Explore services & plans <ArrowUpRight size={18} aria-hidden="true" />
         </Link>
