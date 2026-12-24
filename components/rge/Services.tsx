@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { ArrowUpRight } from "lucide-react";
+import SystemBrief from "@/components/rge/SystemBrief";
 const serviceAreas = [
   { title: "Branding", summary: "Identity, positioning and a brand system your business can actually use." },
   { title: "Content", summary: "Social content, reels and campaigns with one clear message." },
@@ -52,6 +53,9 @@ export default function RGEServices() {
               Escríbenos MARCA — WhatsApp
             </a>
           </div>
+        </Reveal>
+        <Reveal delay={0.12}>
+          <SystemBrief />
         </Reveal>
         <Link href="/services" className="mt-14 inline-flex min-h-11 items-center gap-3 border-b border-gold py-3 text-paper hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold">
           Explore services & plans <ArrowUpRight size={18} aria-hidden="true" />

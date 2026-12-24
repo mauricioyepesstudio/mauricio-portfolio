@@ -18,8 +18,8 @@ export default function HomePage() {
       <RGEHero />
       <SelectedClients />
       <SelectedWork />
-      <Experience />
       <RGEServices />
+      <Experience />
       <RGEVentures />
       <ContactCTA />
     </>
