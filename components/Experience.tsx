@@ -6,10 +6,17 @@ export default function Experience() {
     <section className="py-28 md:py-40 border-t border-line" id="experience">
       <div className="container-px max-w-content mx-auto">
         <Reveal>
-          <p className="eyebrow mb-4">Experience</p>
-          <h2 className="font-sans font-semibold text-display-md text-paper mb-16 max-w-2xl">
+          <p className="eyebrow mb-4">Quién soy · Experience</p>
+          <h2 className="font-sans font-semibold text-display-md text-paper mb-6 max-w-2xl">
             12+ years directing brands across two continents.
           </h2>
+          <a
+            href="/resume.pdf"
+            download
+            className="mb-16 inline-flex min-h-11 items-center gap-3 border-b border-gold py-3 text-paper hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+          >
+            Descargar CV (PDF)
+          </a>
         </Reveal>
 
         <div className="divide-y divide-line border-t border-b border-line">

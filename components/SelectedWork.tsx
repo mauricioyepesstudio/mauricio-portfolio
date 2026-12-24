@@ -20,7 +20,7 @@ export default function SelectedWork() {
       <div className="container-px relative z-10 mx-auto max-w-content">
         <Reveal>
           <div className="mb-14 max-w-4xl md:mb-20">
-            <p className="eyebrow mb-5">Featured Case Studies</p>
+            <p className="eyebrow mb-5">Qué hacemos · Featured Case Studies</p>
             <h2 className="font-sans text-[clamp(2.35rem,7vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-paper">
               Integrated brand and marketing work — built end to end, not just designed.
             </h2>
