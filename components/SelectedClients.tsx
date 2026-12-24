@@ -5,29 +5,16 @@ import ClientLogoWall from "./ClientLogoWall";
 
 export default function SelectedClients() {
   return (
-    <section
-      className="border-t border-line pt-12 pb-20 md:pt-16 md:pb-28 lg:pt-20 lg:pb-32"
-      id="clients"
-    >
+    <section className="border-t border-line py-10 md:py-14" id="clients">
       <div className="container-px mx-auto max-w-content">
         <Reveal>
-          <p className="eyebrow mb-4">Selected Clients</p>
-
-          <h2 className="mb-6 max-w-3xl font-sans text-display-md font-semibold leading-[1.02] text-paper">
-            Client work
-            <br />
-            across the U.S. and
-            <br />
-            <span className="font-serif italic text-gold">Latin America.</span>
-          </h2>
-
-          <p className="mb-12 max-w-2xl text-lg leading-8 text-bone md:mb-14">
-            More than 12 years creating brand systems, campaigns, editorial
-            experiences and digital marketing for manufacturers, publishers and
-            growing businesses across the U.S. and Latin America.
-          </p>
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
+            <h2 className="font-sans text-2xl font-semibold text-paper md:text-3xl">
+              Marcas que ya confiaron. <span className="font-serif italic text-gold">Toca una y mira el caso.</span>
+            </h2>
+            <p className="text-xs uppercase tracking-[0.25em] text-bone">U.S. · Latin America · 12+ años</p>
+          </div>
         </Reveal>
-
         <Reveal delay={0.08}>
           <ClientLogoWall />
         </Reveal>

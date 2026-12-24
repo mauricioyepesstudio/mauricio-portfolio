@@ -10,8 +10,10 @@ const MotionImage = motion(Image);
 
 export default function ProjectCard({
   project,
+  compact = false,
 }: {
   project: Project;
+  compact?: boolean;
 }) {
   return (
     <Link
@@ -30,7 +32,7 @@ export default function ProjectCard({
       >
         {/* IMAGE */}
 
-        <div className="relative aspect-[16/10] overflow-hidden">
+        <div className={`relative overflow-hidden ${compact ? "aspect-[4/3]" : "aspect-[16/10]"}`}>
 
           <MotionImage
             src={project.heroImage}
@@ -74,7 +76,7 @@ export default function ProjectCard({
 
           <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-8">
 
-            <h3 className="text-3xl font-semibold leading-[0.95] tracking-[-0.03em] text-white sm:text-[44px]">
+            <h3 className={compact ? "text-2xl font-semibold leading-[0.95] tracking-[-0.03em] text-white" : "text-3xl font-semibold leading-[0.95] tracking-[-0.03em] text-white sm:text-[44px]"}>
               {project.title}
             </h3>
 
@@ -87,7 +89,7 @@ export default function ProjectCard({
         </div>
 
         {/* CONTENT */}
-
+        {!compact ? (
         <div className="px-5 py-6 sm:px-8 sm:py-8">
 
           <p className="text-[17px] leading-8 text-white/70">
@@ -142,6 +144,7 @@ export default function ProjectCard({
           </div>
 
         </div>
+        ) : null}
 
       </motion.article>
     </Link>
