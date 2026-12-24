@@ -12,24 +12,26 @@ import { getVisibleClientLogos, getClientCaseStudyHref } from "@/lib/client-logo
  * Logo libre, sin cajas ni contenedores alrededor.
  */
 /**
- * Normalización óptica (UX/UI): cada logo vive en la MISMA caja
- * (150×48 móvil / 170×56 desktop, object-contain, centrado) y se ajusta
- * por área visual, no solo por altura. Los logos compactos/altos
- * (Microbeau, Seafood, Real Group) se reducen; los muy anchos
- * (Resource Living, Pastelitos) se refuerzan levemente. Así ninguno
- * se ve más grande que otro en la grilla.
+ * Tamaños por logo medidos sobre el archivo real (sin padding interno:
+ * la tinta ocupa ~100% del archivo; el problema era la caja única
+ * 150×48, que hacía tocar los bordes a los wordmarks anchos y dejaba
+ * diminutos a los compactos). Cada logo tiene ancho visual propio:
+ * ~55–67% del ancho de la celda móvil (390px, 2 columnas), centrado,
+ * con aire a los lados. QA visual en grid-mobile-390.png /
+ * grid-desktop-1280.png (real-group-logos-qa) antes de entregar.
+ * iw/ih = dimensiones reales del archivo para no deformar.
  */
-const LOGO_OPTICAL_SCALE: Record<string, number> = {
-  Microbeau: 0.82,
-  "Seafood Delight": 0.82,
-  "Real Group Entertainment": 0.86,
-  "Consumo Supermarket": 0.92,
-  "Oakley Colombia": 0.95,
-  "Evenflo Colours": 1,
-  "Grupo Nutresa": 1,
-  "Revista Biker": 1,
-  "Pastelitos Colombia": 1.05,
-  "Resource Living": 1.08,
+const LOGO_SIZE: Record<string, { cls: string; iw: number; ih: number }> = {
+  Microbeau: { cls: "w-[96px] md:w-[130px]", iw: 192, ih: 136 },
+  "Grupo Nutresa": { cls: "w-[112px] md:w-[151px]", iw: 328, ih: 98 },
+  "Evenflo Colours": { cls: "w-[112px] md:w-[151px]", iw: 309, ih: 94 },
+  "Resource Living": { cls: "w-[118px] md:w-[159px]", iw: 364, ih: 65 },
+  "Oakley Colombia": { cls: "w-[106px] md:w-[143px]", iw: 292, ih: 110 },
+  "Real Group Entertainment": { cls: "w-[108px] md:w-[146px]", iw: 347, ih: 114 },
+  "Consumo Supermarket": { cls: "w-[102px] md:w-[138px]", iw: 306, ih: 128 },
+  "Pastelitos Colombia": { cls: "w-[114px] md:w-[154px]", iw: 382, ih: 86 },
+  "Revista Biker": { cls: "w-[112px] md:w-[151px]", iw: 336, ih: 97 },
+  "Seafood Delight": { cls: "w-[96px] md:w-[130px]", iw: 1425, ih: 1037 },
 };
 
 export default function SelectedClients() {
@@ -70,21 +72,20 @@ export default function SelectedClients() {
                   <Link
                     href={href}
                     aria-label={caseHref ? `${client.name} — ver caso` : `${client.name} — ver todos los casos`}
-                    className="group relative flex h-full min-h-[132px] flex-col items-center justify-center gap-3 border-b border-r border-white/10 px-4 py-6 transition-colors duration-300 hover:bg-white/[0.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-gold md:min-h-[148px]"
+                    className="group relative flex h-full min-h-[168px] flex-col items-center justify-center gap-3 border-b border-r border-white/10 px-4 py-6 transition-colors duration-300 hover:bg-white/[0.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-gold md:min-h-[190px]"
                   >
                     <ArrowUpRight
                       size={16}
                       className="absolute right-3 top-3 text-white/0 transition-all duration-300 group-hover:text-gold"
                     />
                     {client.logo ? (
-                      <span className="flex h-12 w-[150px] items-center justify-center md:h-14 md:w-[170px]">
+                      <span className="flex h-[76px] items-center justify-center md:h-[92px]">
                         <Image
                           src={client.logo}
                           alt={client.alt}
-                          width={client.width ?? 240}
-                          height={client.height ?? 80}
-                          style={{ transform: `scale(${LOGO_OPTICAL_SCALE[client.name] ?? 1})` }}
-                          className="h-full w-full object-contain object-center opacity-90 brightness-0 invert transition-opacity duration-300 group-hover:opacity-100"
+                          width={LOGO_SIZE[client.name]?.iw ?? client.width ?? 240}
+                          height={LOGO_SIZE[client.name]?.ih ?? client.height ?? 80}
+                          className={`${LOGO_SIZE[client.name]?.cls ?? "w-[108px] md:w-[146px]"} h-auto max-h-[76px] object-contain object-center opacity-90 brightness-0 invert transition-opacity duration-300 group-hover:opacity-100 md:max-h-[92px]`}
                         />
                       </span>
                     ) : null}
