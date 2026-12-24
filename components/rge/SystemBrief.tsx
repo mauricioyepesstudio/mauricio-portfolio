@@ -63,7 +63,7 @@ export default function SystemBrief() {
   const href = `https://wa.me/17866041733?text=${encodeURIComponent(message)}`;
 
   return (
-    <div className="mt-16 border-t border-line pt-10">
+    <div id="brief" className="mt-14 scroll-mt-28 border-t border-line pt-10">
       <p className="text-xs uppercase tracking-[0.2em] text-gold">
         Brief · 1 minuto
       </p>
@@ -71,10 +71,8 @@ export default function SystemBrief() {
         Cuéntanos tu objetivo y te cotizamos el sistema
       </h3>
       <p className="mt-4 max-w-2xl text-base leading-7 text-bone">
-        Marca, contenido, web, pauta y atención con seguimiento ES/EN,
-        conectados en un solo sistema. El Plan 360 es por cotización, con
-        opción de pagos semanales. Sin backend: tu brief se arma aquí y se
-        envía por tu WhatsApp.
+        Plan 360 por cotización, con opción de pagos semanales. Tu brief
+        se arma aquí y se envía por tu WhatsApp.
       </p>
 
       <div className="mt-10 grid gap-6 md:grid-cols-2">

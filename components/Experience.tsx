@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 
 export default function Experience() {
   return (
-    <section className="py-20 md:py-28 border-t border-line" id="experience">
+    <section className="py-14 md:py-20 border-t border-line" id="experience">
       <div className="container-px max-w-content mx-auto">
         <Reveal>
           <p className="eyebrow mb-4">Quién soy</p>
@@ -18,6 +18,12 @@ export default function Experience() {
               className="mt-8 inline-flex min-h-11 shrink-0 items-center gap-3 border-b border-gold py-3 text-paper hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold md:mt-0"
             >
               Ver trayectoria y CV <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
+            <Link
+              href="/building"
+              className="mt-4 inline-flex min-h-11 shrink-0 items-center gap-3 py-3 text-bone hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold md:ml-8 md:mt-0"
+            >
+              Building / ventures <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
           </div>
         </Reveal>

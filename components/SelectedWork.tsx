@@ -10,71 +10,30 @@ export default function SelectedWork() {
     (project): project is NonNullable<typeof project> => Boolean(project),
   );
   const additional = projects.filter((project) => !FEATURED_CASE_STUDY_SLUGS.includes(project.slug as (typeof FEATURED_CASE_STUDY_SLUGS)[number]));
-
+  const gallery = [...featured, ...additional];
   return (
-    <section id="work" className="relative overflow-hidden border-t border-line py-24 md:py-32">
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-40 left-1/2 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-gold/5 blur-[140px]" />
-      </div>
-
+    <section id="work" className="relative overflow-hidden border-t border-line py-16 md:py-24">
       <div className="container-px relative z-10 mx-auto max-w-content">
         <Reveal>
-          <div className="mb-14 max-w-4xl md:mb-20">
-            <p className="eyebrow mb-5">Qué hacemos · Featured Case Studies</p>
-            <h2 className="font-sans text-[clamp(2.35rem,7vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-paper">
-              Integrated brand and marketing work — built end to end, not just designed.
-            </h2>
-            <p className="mt-6 max-w-3xl text-lg leading-8 text-bone">
-              Four flagship projects demonstrating creative direction, campaign systems, editorial,
-              packaging, digital, email, social and motion across publishing, beauty and lifestyle
-              brands.
-            </p>
-          </div>
-        </Reveal>
-
-        <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
-          {featured.map((project, index) => (
-            <Reveal key={project.slug} delay={index * 0.08}>
-              <ProjectCard project={project} />
-            </Reveal>
-          ))}
-        </div>
-
-        {additional.length > 0 ? (
-          <>
-            <Reveal delay={0.12}>
-              <div className="mb-10 mt-24 max-w-3xl border-t border-line pt-10 md:mt-28 md:pt-12">
-                <p className="eyebrow mb-4">Selected Work</p>
-                <h3 className="font-sans text-[clamp(1.85rem,5vw,3rem)] font-semibold leading-[1.02] text-paper">
-                  Additional client projects across branding, packaging and campaign design.
-                </h3>
-                <p className="mt-4 text-base leading-7 text-bone">
-                  Real work for food, retail, architecture, entertainment and independent businesses
-                  — expandable as new assets are added.
-                </p>
-              </div>
-            </Reveal>
-
-            <div className="grid gap-8 md:grid-cols-2 lg:gap-10">
-              {additional.map((project, index) => (
-                <Reveal key={project.slug} delay={index * 0.05}>
-                  <ProjectCard project={project} />
-                </Reveal>
-              ))}
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow mb-3">Qué hacemos</p>
+              <h2 className="font-sans text-[clamp(2.2rem,6vw,3.6rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-paper">
+                Trabajo real. <span className="font-serif italic text-gold">Toca y mira.</span>
+              </h2>
             </div>
-          </>
-        ) : null}
-
-        <Reveal delay={0.2}>
-          <div className="mt-16 flex justify-center md:mt-20">
-            <Link
-              href="/portfolio"
-              className="inline-flex min-h-11 items-center justify-center rounded-full border border-line px-8 py-4 text-paper transition-all duration-300 hover:bg-paper hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
-            >
+            <Link href="/portfolio" className="inline-flex min-h-11 items-center rounded-full border border-line px-6 py-3 text-sm text-paper transition hover:bg-paper hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold">
               View Full Portfolio
             </Link>
           </div>
         </Reveal>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {gallery.map((project, index) => (
+            <Reveal key={project.slug} delay={(index % 3) * 0.05}>
+              <ProjectCard project={project} compact />
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );

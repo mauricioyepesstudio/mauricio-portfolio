@@ -2,7 +2,7 @@ import Reveal from "./Reveal";
 
 export default function ContactCTA() {
   return (
-    <section className="py-28 md:py-40 border-t border-line" id="contact">
+    <section className="py-16 md:py-24 border-t border-line" id="contact">
       <div className="container-px max-w-content mx-auto text-center">
         <Reveal>
           <p className="eyebrow mb-6">Let&apos;s Work Together</p>

@@ -46,29 +46,22 @@ function LogoMark({ client }: { client: ClientEntry }) {
 export default function ClientLogo({ client }: ClientLogoProps) {
   if (!client.logo) return null;
 
-  const href = getClientCaseStudyHref(client);
+  const caseHref = getClientCaseStudyHref(client);
+  const href = caseHref ?? "/#work";
   const shellClass =
-    "group relative flex h-[136px] w-full flex-col items-center justify-center px-6 py-7 transition-colors duration-300 sm:px-7 lg:h-[152px] lg:px-7 lg:py-12";
+    "group relative flex h-[104px] w-full flex-col items-center justify-center px-6 py-7 transition-colors duration-300 sm:px-7 lg:h-[120px] lg:px-7 lg:py-12";
   const style = logoStyle(client);
 
   const content = <LogoMark client={client} />;
 
-  if (href) {
-    return (
-      <Link
-        href={href}
-        style={style}
-        className={`${shellClass} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold`}
-        aria-label={`${client.name} — view case study`}
-      >
-        {content}
-      </Link>
-    );
-  }
-
   return (
-    <div className={shellClass} style={style} aria-label={client.alt}>
+    <Link
+      href={href}
+      style={style}
+      className={`${shellClass} min-h-11 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold`}
+      aria-label={caseHref ? `${client.name} — ver caso` : `${client.name} — ver trabajos`}
+    >
       {content}
-    </div>
+    </Link>
   );
 }
