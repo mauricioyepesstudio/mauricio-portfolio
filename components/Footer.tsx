@@ -77,7 +77,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="https://www.behance.net/mauricioyepes01"
+                  href="https://www.behance.net/mauricioyepes"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 text-bone hover:text-paper transition-colors"

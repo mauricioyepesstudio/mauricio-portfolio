@@ -9,8 +9,8 @@ import { Menu, X } from "lucide-react";
 import BrandWordmark from "@/components/BrandWordmark";
 
 const links = [
-  { href: "/#services", label: "Qué vendemos" },
-  { href: "/#work", label: "Qué hacemos" },
+  { href: "/#work", label: "Casos" },
+  { href: "/#brief", label: "Brief" },
   { href: "/resume", label: "Quién soy" },
   { href: "/building", label: "Building" },
   { href: "/contact", label: "Contact" },

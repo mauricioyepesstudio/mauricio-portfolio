@@ -38,7 +38,7 @@ export default function SelectedClients() {
   const clients = getVisibleClientLogos();
 
   return (
-    <section className="border-t border-line py-12 md:py-16" id="clients">
+    <section className="border-t border-line py-12 md:py-16" id="work">
       <div className="container-px mx-auto max-w-content">
         <Reveal>
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
@@ -71,7 +71,7 @@ export default function SelectedClients() {
                 <div role="listitem" className="h-full">
                   <Link
                     href={href}
-                    aria-label={caseHref ? `${client.name} — ver caso` : `${client.name} — ver todos los casos`}
+                    aria-label={caseHref ? `${client.name} — ver caso` : `${client.name} — ver portafolio`}
                     className="group relative flex h-full min-h-[168px] flex-col items-center justify-center gap-3 border-b border-r border-white/10 px-4 py-6 transition-colors duration-300 hover:bg-white/[0.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-gold md:min-h-[190px]"
                   >
                     <ArrowUpRight
@@ -94,7 +94,7 @@ export default function SelectedClients() {
                         {client.name}
                       </span>
                       <span className="mt-1 block text-[11px] font-medium uppercase tracking-[0.14em] text-gold/70 transition-colors duration-300 group-hover:text-gold">
-                        {caseHref ? "Ver caso" : "Ver casos"}
+                        {caseHref ? "Ver caso" : "Ver portafolio"}
                       </span>
                     </span>
                   </Link>
