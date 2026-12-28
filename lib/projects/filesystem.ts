@@ -247,7 +247,7 @@ function computeProjects(): Brand[] {
       if (assetDir) return { ...copy, campaigns: [], supportingWork: [], heroImage: heroImage ?? scan.heroImage };
       return { ...copy, ...scan, heroImage: heroImage ?? scan.heroImage };
     })
-    .filter((brand) => brand.heroImage);
+    .filter((brand) => brand.heroImage || brand.behanceUrl);
 }
 
 export function getProjects(): Brand[] {

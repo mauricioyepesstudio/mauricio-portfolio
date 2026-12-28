@@ -80,6 +80,8 @@ export type Project = {
   sections?: ProjectSection[];
   videos?: ProjectVideo[];
   heroVideo?: string;
+  /** Behance project with the campaign pieces, when they are not in the repo yet. */
+  behanceUrl?: string;
 };
 
 export type Brand = Project & {
