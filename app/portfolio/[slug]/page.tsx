@@ -98,15 +98,18 @@ function folderCampaigns(project: Brand): ShowcaseCampaign[] {
   if (supporting.length) {
     campaigns.push({ slug: "selected-work", eyebrow: "Selected Work", title: "Selected Work", context: "Supporting identity, social and print pieces from the same brand system.", pieces: supporting, groups: groupPieces(supporting) });
   }
-  if (!campaigns.length && !project.behanceUrl) {
+  if (!campaigns.length && !project.behanceUrl && !project.behanceProjects?.length) {
     const logo = clientLogos.find((entry) => entry.caseStudySlug === project.slug)?.logo;
     if (logo) {
       const piece = { src: logo, alt: `${project.title} logo`, label: "Logo / Identidad" };
       campaigns.push({ slug: "identidad", eyebrow: "Identidad", title: "Identidad de marca", context: "Logo real de la marca dentro del sistema de clientes de Real Group. Las piezas de campaña se agregan aquí por tipo: empaques, sell sheet, website, videos, stories, posts y newsletters.", pieces: [piece], groups: [{ title: "Logo / Identidad", pieces: [piece] }] });
     }
   }
+  for (const bp of project.behanceProjects ?? []) {
+    campaigns.push({ slug: `behance-${bp.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`, eyebrow: `Behance · ${bp.section}${bp.inferred ? " · atribución inferida" : ""}`, title: bp.title, context: bp.context, pieces: [], groups: [{ title: bp.section, pieces: [] }], behanceUrl: bp.url });
+  }
   if (!campaigns.length && project.behanceUrl) {
-    campaigns.push({ slug: "behance", eyebrow: "Behance", title: "Campaign Pieces", context: "Hero, social, newsletter and campaign pieces published on Behance.", pieces: [] });
+    campaigns.push({ slug: "behance", eyebrow: "Behance", title: "Campaign Pieces", context: "Hero, social, newsletter and campaign pieces published on Behance.", pieces: [], behanceUrl: project.behanceUrl });
   }
   return campaigns;
 }

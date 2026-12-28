@@ -20,6 +20,7 @@ export type ShowcaseCampaign = {
   /** Piezas seccionadas por tipo: Empaques, Sell Sheet, Website, Videos, Stories, Posts, Newsletters… */
   groups?: ShowcaseGroup[];
   videos?: { src: string; poster?: string; caption?: string; orientation?: "landscape" | "vertical" }[];
+  behanceUrl?: string;
 };
 
 type Props = {
@@ -109,6 +110,11 @@ export default function CaseShowcase({ project, heroImage, campaigns, previous, 
                     Ver piezas en Behance <ArrowUpRight size={13} />
                   </a>
                 ) : null}
+                {(project.behanceProjects ?? []).map((bp) => (
+                  <a key={bp.url} href={bp.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-full bg-gold px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-black">
+                    {bp.title}{bp.inferred ? " (inferido)" : ""} <ArrowUpRight size={13} />
+                  </a>
+                ))}
               </div>
             </div>
           </header>
@@ -143,7 +149,7 @@ export default function CaseShowcase({ project, heroImage, campaigns, previous, 
                         </h2>
                       </div>
                     </div>
-                    <p className="line-clamp-2 max-w-xl text-base leading-7 text-bone">{campaign.context}</p>
+                    <div><p className="line-clamp-2 max-w-xl text-base leading-7 text-bone">{campaign.context}</p>{campaign.behanceUrl ? (<a href={campaign.behanceUrl} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-1 rounded-full bg-gold px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-black">Ver piezas reales en Behance <ArrowUpRight size={13} /></a>) : null}</div>
                   </header>
                 </Reveal>
 
