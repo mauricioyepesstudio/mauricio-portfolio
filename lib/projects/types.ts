@@ -5,6 +5,9 @@ export type MediaKind =
   | "newsletter"
   | "web"
   | "packaging"
+  | "sellsheet"
+  | "story"
+  | "post"
   | "print"
   | "promo"
   | "product"
@@ -82,6 +85,8 @@ export type Project = {
   heroVideo?: string;
   /** Behance project with the campaign pieces, when they are not in the repo yet. */
   behanceUrl?: string;
+  /** Real Behance projects (mauricioyepes01 archive) sectioned by piece type. */
+  behanceProjects?: { title: string; url: string; section: string; context: string; inferred?: boolean }[];
 };
 
 export type Brand = Project & {

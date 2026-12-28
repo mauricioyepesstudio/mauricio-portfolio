@@ -52,6 +52,8 @@ export const clientLogos: ClientEntry[] = [
     mobileMaxHeight: 30,
     width: 320,
     height: 120,
+    hasCaseStudy: true,
+    caseStudySlug: "grupo-nutresa",
     visibleInLogoWall: true,
   },
   {
@@ -112,6 +114,8 @@ export const clientLogos: ClientEntry[] = [
     mobileMaxHeight: 40,
     width: 160,
     height: 160,
+    hasCaseStudy: true,
+    caseStudySlug: "oakley-colombia",
     visibleInLogoWall: true,
   },
   {
@@ -143,6 +147,8 @@ export const clientLogos: ClientEntry[] = [
     mobileMaxHeight: 40,
     width: 200,
     height: 200,
+    hasCaseStudy: true,
+    caseStudySlug: "consumo-supermarket",
     visibleInLogoWall: true,
   },
   {
@@ -155,6 +161,8 @@ export const clientLogos: ClientEntry[] = [
     mobileMaxHeight: 26,
     width: 320,
     height: 80,
+    hasCaseStudy: true,
+    caseStudySlug: "pastelitos-colombia",
     visibleInLogoWall: true,
   },
   {
@@ -167,6 +175,8 @@ export const clientLogos: ClientEntry[] = [
     mobileMaxHeight: 28,
     width: 280,
     height: 100,
+    hasCaseStudy: true,
+    caseStudySlug: "revista-biker",
     visibleInLogoWall: true,
   },
   {

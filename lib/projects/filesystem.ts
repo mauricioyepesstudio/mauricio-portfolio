@@ -38,6 +38,9 @@ const LIMITS: Record<MediaKind, number> = {
   hero: 1,
   logo: 2,
   social: 8,
+  story: 8,
+  post: 12,
+  sellsheet: 6,
   newsletter: 4,
   web: 6,
   packaging: 16,
@@ -51,20 +54,23 @@ const LIMITS: Record<MediaKind, number> = {
 
 const KIND_LABELS: Record<MediaKind, string> = {
   hero: "Hero",
-  logo: "Identity",
-  social: "Social",
-  newsletter: "Email & Newsletter",
-  web: "Web & Digital",
-  packaging: "Packaging",
-  print: "Editorial & Print",
+  logo: "Logo / Identidad",
+  social: "Posts",
+  newsletter: "Newsletters",
+  web: "Website",
+  packaging: "Empaques",
+  sellsheet: "Sell Sheet",
+  story: "Stories",
+  post: "Posts",
+  print: "Print / Editorial",
   promo: "Advertising",
   product: "Product",
   event: "Events",
-  video: "Motion",
+  video: "Videos",
   other: "Selected Work",
 };
 
-const SECTION_ORDER: MediaKind[] = ["logo", "packaging", "product", "print", "event", "web", "newsletter", "social", "promo", "video", "other"];
+const SECTION_ORDER: MediaKind[] = ["logo", "packaging", "sellsheet", "web", "video", "story", "post", "social", "newsletter", "product", "print", "event", "promo", "other"];
 
 /** Fallback ordering when a campaign has no explicit editorial `priority`. Substring-matched against the campaign slug. */
 const CAMPAIGN_PRIORITY: Record<string, string[]> = {
@@ -104,7 +110,15 @@ function collectFilesWithKind(directory: string, kind: MediaKind): MediaAsset[] 
     if (entry.isDirectory()) return collectFilesWithKind(absolute, kind);
     const extension = path.extname(entry.name).toLowerCase();
     if (!MEDIA_EXTENSIONS.has(extension)) return [];
-    const effectiveKind: MediaKind = VIDEO_EXTENSIONS.has(extension) ? "video" : kind;
+    const fileKey = entry.name.toLowerCase();
+    const refined: MediaKind =
+      /sell[-_ ]?sheet|sales[-_ ]?sheet/.test(fileKey) ? "sellsheet" :
+      /stor(y|ies)/.test(fileKey) ? "story" :
+      /newsletter|email|mailing/.test(fileKey) ? "newsletter" :
+      /website|web[-_ ]?site|landing|homepage|banner/.test(fileKey) ? "web" :
+      /packaging|empaque|box|label|carton/.test(fileKey) ? "packaging" :
+      kind === "social" ? "post" : kind;
+    const effectiveKind: MediaKind = VIDEO_EXTENSIONS.has(extension) ? "video" : refined;
     const dimensions = probeDimensions(absolute, extension) ?? undefined;
     const publicPath = `/${path.relative(path.join(process.cwd(), "public"), absolute).split(path.sep).map(encodeURIComponent).join("/")}`;
     return [

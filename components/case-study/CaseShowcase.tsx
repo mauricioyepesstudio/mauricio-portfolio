@@ -8,6 +8,7 @@ import { clientLogos } from "@/lib/client-logos";
 import type { Brand } from "@/lib/projects/types";
 
 export type ShowcasePiece = { src: string; alt: string; label?: string };
+export type ShowcaseGroup = { title: string; pieces: ShowcasePiece[] };
 export type ShowcaseCampaign = {
   slug: string;
   eyebrow?: string;
@@ -16,7 +17,10 @@ export type ShowcaseCampaign = {
   context: string;
   hero?: ShowcasePiece;
   pieces: ShowcasePiece[];
+  /** Piezas seccionadas por tipo: Empaques, Sell Sheet, Website, Videos, Stories, Posts, Newsletters… */
+  groups?: ShowcaseGroup[];
   videos?: { src: string; poster?: string; caption?: string; orientation?: "landscape" | "vertical" }[];
+  behanceUrl?: string;
 };
 
 type Props = {
@@ -106,6 +110,11 @@ export default function CaseShowcase({ project, heroImage, campaigns, previous, 
                     Ver piezas en Behance <ArrowUpRight size={13} />
                   </a>
                 ) : null}
+                {(project.behanceProjects ?? []).map((bp) => (
+                  <a key={bp.url} href={bp.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-full bg-gold px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-black">
+                    {bp.title}{bp.inferred ? " (inferido)" : ""} <ArrowUpRight size={13} />
+                  </a>
+                ))}
               </div>
             </div>
           </header>
@@ -125,8 +134,6 @@ export default function CaseShowcase({ project, heroImage, campaigns, previous, 
         {/* Campañas separadas */}
         <section className="mt-14 space-y-20 sm:mt-20 sm:space-y-28">
           {campaigns.map((campaign, index) => {
-            const visible = campaign.pieces.slice(0, 6);
-            const rest = campaign.pieces.slice(6);
             return (
               <article key={campaign.slug} id={campaign.slug} className="scroll-mt-44">
                 <Reveal>
@@ -142,7 +149,7 @@ export default function CaseShowcase({ project, heroImage, campaigns, previous, 
                         </h2>
                       </div>
                     </div>
-                    <p className="line-clamp-2 max-w-xl text-base leading-7 text-bone">{campaign.context}</p>
+                    <div><p className="line-clamp-2 max-w-xl text-base leading-7 text-bone">{campaign.context}</p>{campaign.behanceUrl ? (<a href={campaign.behanceUrl} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-1 rounded-full bg-gold px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-black">Ver piezas reales en Behance <ArrowUpRight size={13} /></a>) : null}</div>
                   </header>
                 </Reveal>
 
@@ -154,40 +161,51 @@ export default function CaseShowcase({ project, heroImage, campaigns, previous, 
                   </Reveal>
                 ) : null}
 
-                {visible.length ? (
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-                    {visible.map((piece) => (
-                      <Piece key={piece.src} piece={piece} />
-                    ))}
-                  </div>
-                ) : null}
-
-                {campaign.videos?.length ? (
-                  <div className="mt-5 grid gap-5 lg:grid-cols-2">
-                    {campaign.videos.slice(0, 2).map((video) => (
-                      <ProjectVideoPlayer key={video.src} {...video} />
-                    ))}
-                  </div>
-                ) : null}
-
-                {rest.length || (campaign.videos?.length ?? 0) > 2 ? (
-                  <details className="group mt-6">
-                    <summary className="inline-flex cursor-pointer list-none items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-xs uppercase tracking-[0.18em] text-paper transition-colors hover:border-gold hover:text-gold [&::-webkit-details-marker]:hidden">
-                      Ver todas las piezas ({rest.length + Math.max(0, (campaign.videos?.length ?? 0) - 2)})
-                    </summary>
-                    <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-                      {rest.map((piece) => (
-                        <Piece key={piece.src} piece={piece} />
-                      ))}
-                    </div>
-                    {(campaign.videos?.length ?? 0) > 2 ? (
-                      <div className="mt-5 grid gap-5 lg:grid-cols-2">
-                        {campaign.videos!.slice(2).map((video) => (
-                          <ProjectVideoPlayer key={video.src} {...video} />
+                {(campaign.groups?.length ? campaign.groups : [{ title: "Piezas", pieces: campaign.pieces }]).map((group) => {
+                  const groupVisible = group.pieces.slice(0, 6);
+                  const groupRest = group.pieces.slice(6);
+                  if (!groupVisible.length) return null;
+                  return (
+                    <section key={group.title} className="mt-10 first:mt-0" aria-label={group.title}>
+                      <div className="mb-4 flex items-baseline gap-3">
+                        <h3 className="text-sm font-semibold uppercase tracking-[0.28em] text-gold">{group.title}</h3>
+                        <span className="text-xs uppercase tracking-[0.18em] text-bone">{group.pieces.length} {group.pieces.length === 1 ? "pieza" : "piezas"}</span>
+                        <span className="h-px flex-1 bg-white/10" />
+                      </div>
+                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+                        {groupVisible.map((piece) => (
+                          <Piece key={piece.src} piece={piece} />
                         ))}
                       </div>
-                    ) : null}
-                  </details>
+                      {groupRest.length ? (
+                        <details className="group mt-5">
+                          <summary className="inline-flex cursor-pointer list-none items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-xs uppercase tracking-[0.18em] text-paper transition-colors hover:border-gold hover:text-gold [&::-webkit-details-marker]:hidden">
+                            Ver más {group.title} ({groupRest.length})
+                          </summary>
+                          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+                            {groupRest.map((piece) => (
+                              <Piece key={piece.src} piece={piece} />
+                            ))}
+                          </div>
+                        </details>
+                      ) : null}
+                    </section>
+                  );
+                })}
+
+                {campaign.videos?.length ? (
+                  <section className="mt-10" aria-label="Videos">
+                    <div className="mb-4 flex items-baseline gap-3">
+                      <h3 className="text-sm font-semibold uppercase tracking-[0.28em] text-gold">Videos</h3>
+                      <span className="text-xs uppercase tracking-[0.18em] text-bone">{campaign.videos.length} {campaign.videos.length === 1 ? "video" : "videos"}</span>
+                      <span className="h-px flex-1 bg-white/10" />
+                    </div>
+                    <div className="grid gap-5 lg:grid-cols-2">
+                      {campaign.videos.map((video) => (
+                        <ProjectVideoPlayer key={video.src} {...video} />
+                      ))}
+                    </div>
+                  </section>
                 ) : null}
               </article>
             );
