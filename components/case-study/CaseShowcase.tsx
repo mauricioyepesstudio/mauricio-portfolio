@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import ShowcasePiece from "@/components/case-study/ShowcasePiece";
 import Reveal from "@/components/Reveal";
 import ProjectNavigation from "@/components/ProjectNavigation";
 import ProjectVideoPlayer from "@/components/ProjectVideoPlayer";
@@ -33,26 +34,6 @@ type Props = {
 
 const firstSentence = (text: string) => text.split(/(?<=[.!?])\s/)[0] ?? text;
 
-function Piece({ piece, large = false }: { piece: ShowcasePiece; large?: boolean }) {
-  return (
-    <figure className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#111] sm:rounded-[28px]">
-      <div className={`relative w-full ${large ? "aspect-[16/10]" : "aspect-[4/5]"}`}>
-        <Image
-          src={piece.src}
-          alt={piece.alt}
-          fill
-          sizes={large ? "(max-width:1024px) 94vw, 1200px" : "(max-width:640px) 92vw, (max-width:1024px) 46vw, 31vw"}
-          className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.04]"
-        />
-      </div>
-      {piece.label ? (
-        <figcaption className="absolute bottom-3 left-3 rounded-full bg-black/70 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-white backdrop-blur">
-          {piece.label}
-        </figcaption>
-      ) : null}
-    </figure>
-  );
-}
 
 /**
  * Formato único de caso: logo + una frase + resultado, y cada campaña
@@ -80,7 +61,7 @@ export default function CaseShowcase({ project, heroImage, campaigns, previous, 
           >
             {hero ? (
               <>
-                <Image src={hero} alt={project.title} fill priority sizes="100vw" className="object-cover opacity-45" />
+                <Image src={hero} alt={project.title} fill priority sizes="100vw" className="object-cover opacity-60" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/10" />
               </>
             ) : null}
@@ -105,16 +86,6 @@ export default function CaseShowcase({ project, heroImage, campaigns, previous, 
                     {item}
                   </span>
                 ))}
-                {project.behanceUrl ? (
-                  <a href={project.behanceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-full bg-gold px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-black">
-                    Ver piezas en Behance <ArrowUpRight size={13} />
-                  </a>
-                ) : null}
-                {(project.behanceProjects ?? []).map((bp) => (
-                  <a key={bp.url} href={bp.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-full bg-gold px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-black">
-                    {bp.title}{bp.inferred ? " (inferido)" : ""} <ArrowUpRight size={13} />
-                  </a>
-                ))}
               </div>
             </div>
           </header>
@@ -122,7 +93,7 @@ export default function CaseShowcase({ project, heroImage, campaigns, previous, 
 
         {/* Índice de campañas */}
         {campaigns.length > 1 ? (
-          <nav aria-label="Campañas" className="sticky top-24 z-20 mt-8 flex gap-2 overflow-x-auto rounded-full border border-white/10 bg-black/80 p-2 backdrop-blur">
+          <nav aria-label="Campañas" className="mt-8 flex gap-2 overflow-x-auto rounded-full border border-white/10 bg-black/80 p-2 backdrop-blur">
             {campaigns.map((campaign, index) => (
               <a key={campaign.slug} href={`#${campaign.slug}`} className="shrink-0 rounded-full px-4 py-2 text-xs uppercase tracking-[0.16em] text-bone transition-colors hover:bg-white/10 hover:text-paper">
                 {String(index + 1).padStart(2, "0")} · {campaign.title}
@@ -135,7 +106,7 @@ export default function CaseShowcase({ project, heroImage, campaigns, previous, 
         <section className="mt-14 space-y-20 sm:mt-20 sm:space-y-28">
           {campaigns.map((campaign, index) => {
             return (
-              <article key={campaign.slug} id={campaign.slug} className="scroll-mt-44">
+              <article key={campaign.slug} id={campaign.slug} className="scroll-mt-28">
                 <Reveal>
                   <header className="mb-7 grid gap-4 border-t border-white/10 pt-7 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,0.6fr)] lg:items-end">
                     <div className="flex items-start gap-4 sm:gap-6">
@@ -149,14 +120,14 @@ export default function CaseShowcase({ project, heroImage, campaigns, previous, 
                         </h2>
                       </div>
                     </div>
-                    <div><p className="line-clamp-2 max-w-xl text-base leading-7 text-bone">{campaign.context}</p>{campaign.behanceUrl ? (<a href={campaign.behanceUrl} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-1 rounded-full bg-gold px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-black">Ver piezas reales en Behance <ArrowUpRight size={13} /></a>) : null}</div>
+                    <div><p className="line-clamp-2 max-w-xl text-base leading-7 text-bone">{campaign.context}</p></div>
                   </header>
                 </Reveal>
 
                 {campaign.hero ? (
                   <Reveal>
                     <div className="mb-5">
-                      <Piece piece={campaign.hero} large />
+                      <ShowcasePiece piece={campaign.hero} large />
                     </div>
                   </Reveal>
                 ) : null}
@@ -174,7 +145,7 @@ export default function CaseShowcase({ project, heroImage, campaigns, previous, 
                       </div>
                       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
                         {groupVisible.map((piece) => (
-                          <Piece key={piece.src} piece={piece} />
+                          <ShowcasePiece key={piece.src} piece={piece} />
                         ))}
                       </div>
                       {groupRest.length ? (
@@ -184,7 +155,7 @@ export default function CaseShowcase({ project, heroImage, campaigns, previous, 
                           </summary>
                           <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
                             {groupRest.map((piece) => (
-                              <Piece key={piece.src} piece={piece} />
+                              <ShowcasePiece key={piece.src} piece={piece} />
                             ))}
                           </div>
                         </details>

@@ -483,13 +483,12 @@ export const brandCatalog: BrandCopy[] = [
     problem: "La marca aparecía en el muro de logos sin un caso propio donde ver su desarrollo.",
     strategy: "Abrir el caso con el logo real y seccionar las piezas por tipo a medida que se agregan al repositorio.",
     solution: "Caso propio con identidad separada y estructura lista para empaques, sell sheet, website, videos, stories, posts y newsletters.",
-    result: "Al tocar el logo ya se entra al caso de Grupo Nutresa, con piezas reales enlazadas desde Behance.",
+    result: "Caso propio dentro del sistema de clientes de Real Group.",
     metrics: [
       { label: "Scope", value: "Identidad" },
       { label: "Pieza", value: "Logo real" },
       { label: "Role", value: "Creative Direction" },
     ],
-    behanceProjects: [{ title: "Cinemark y Chocolatinas Jet", url: "https://www.behance.net/gallery/70875303/project", section: "Print / Editorial", context: "Proyecto Behance vinculado a Jet; atribución a Grupo Nutresa inferida, pendiente de confirmación.", inferred: true }],
   },
   {
     slug: "oakley-colombia",
@@ -505,13 +504,12 @@ export const brandCatalog: BrandCopy[] = [
     problem: "La marca aparecía en el muro de logos sin un caso propio donde ver su desarrollo.",
     strategy: "Abrir el caso con el logo real y seccionar las piezas por tipo a medida que se agregan al repositorio.",
     solution: "Caso propio con identidad separada y estructura lista para empaques, sell sheet, website, videos, stories, posts y newsletters.",
-    result: "Al tocar el logo ya se entra al caso de Oakley Colombia, con piezas reales enlazadas desde Behance.",
+    result: "Caso propio dentro del sistema de clientes de Real Group.",
     metrics: [
       { label: "Scope", value: "Identidad" },
       { label: "Pieza", value: "Logo real" },
       { label: "Role", value: "Creative Direction" },
     ],
-    behanceProjects: [{ title: "ONEBIKE Magazine", url: "https://www.behance.net/gallery/29915537/ONEBIKE", section: "Print / Editorial", context: "Poster Oakley / Mariana Pajón y pieza editorial BMX publicada en Behance." }],
   },
   {
     slug: "consumo-supermarket",
@@ -527,13 +525,12 @@ export const brandCatalog: BrandCopy[] = [
     problem: "La marca aparecía en el muro de logos sin un caso propio donde ver su desarrollo.",
     strategy: "Abrir el caso con el logo real y seccionar las piezas por tipo a medida que se agregan al repositorio.",
     solution: "Caso propio con identidad separada y estructura lista para empaques, sell sheet, website, videos, stories, posts y newsletters.",
-    result: "Al tocar el logo ya se entra al caso de Consumo Supermarket, con piezas reales enlazadas desde Behance.",
+    result: "Caso propio dentro del sistema de clientes de Real Group.",
     metrics: [
       { label: "Scope", value: "Identidad" },
       { label: "Pieza", value: "Logo real" },
       { label: "Role", value: "Creative Direction" },
     ],
-    behanceProjects: [{ title: "Marca Consumo", url: "https://www.behance.net/gallery/29921357/project", section: "Empaques", context: "Marca propia Consumo: productos y empaques publicados en Behance." }],
   },
   {
     slug: "pastelitos-colombia",
@@ -549,13 +546,12 @@ export const brandCatalog: BrandCopy[] = [
     problem: "La marca aparecía en el muro de logos sin un caso propio donde ver su desarrollo.",
     strategy: "Abrir el caso con el logo real y seccionar las piezas por tipo a medida que se agregan al repositorio.",
     solution: "Caso propio con identidad separada y estructura lista para empaques, sell sheet, website, videos, stories, posts y newsletters.",
-    result: "Al tocar el logo ya se entra al caso de Pastelitos Colombia, con piezas reales enlazadas desde Behance.",
+    result: "Caso propio dentro del sistema de clientes de Real Group.",
     metrics: [
       { label: "Scope", value: "Identidad" },
       { label: "Pieza", value: "Logo real" },
       { label: "Role", value: "Creative Direction" },
     ],
-    behanceProjects: [{ title: "Navidad Pastelitos", url: "https://www.behance.net/gallery/30307291/project", section: "Posts", context: "Afiches, valla, cenefa, Facebook e Instagram de campaña navideña." }, { title: "Halloween Pastelitos", url: "https://www.behance.net/gallery/29618081/project", section: "Publicidad", context: "Campaña Lleva alegría para disfrutar." }, { title: "Panes y Salsas", url: "https://www.behance.net/gallery/29412983/project", section: "Publicidad", context: "La combinación que prefieras: piezas de producto Pastelitos." }],
   },
   {
     slug: "revista-biker",
@@ -571,12 +567,11 @@ export const brandCatalog: BrandCopy[] = [
     problem: "La marca aparecía en el muro de logos sin un caso propio donde ver su desarrollo.",
     strategy: "Abrir el caso con el logo real y seccionar las piezas por tipo a medida que se agregan al repositorio.",
     solution: "Caso propio con identidad separada y estructura lista para empaques, sell sheet, website, videos, stories, posts y newsletters.",
-    result: "Al tocar el logo ya se entra al caso de Revista Biker, con piezas reales enlazadas desde Behance.",
+    result: "Caso propio dentro del sistema de clientes de Real Group.",
     metrics: [
       { label: "Scope", value: "Identidad" },
       { label: "Pieza", value: "Logo real" },
       { label: "Role", value: "Creative Direction" },
     ],
-    behanceProjects: [{ title: "Revista Biker", url: "https://www.behance.net/gallery/29666951/project", section: "Print / Editorial", context: "Diseño de artículos para Revista Biker publicados en Behance." }],
   },
 ]
