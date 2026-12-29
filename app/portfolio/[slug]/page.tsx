@@ -19,7 +19,7 @@ const CURATED: Record<string, CaseStudyData> = {
   evenflo: evenfloCaseStudy as unknown as CaseStudyData,
 };
 
-const GROUP_ORDER = ["Logo / Identidad", "Empaques", "Sell Sheet", "Website", "Stories", "Posts", "Newsletters", "Print / Editorial", "Publicidad", "Producto", "Eventos", "Piezas"];
+const GROUP_ORDER = ["Hero", "Logo / Identidad", "Empaques", "Sell Sheet", "Website", "Stories", "Posts", "Newsletters", "Print / Editorial", "Publicidad", "Producto", "Eventos", "Piezas"];
 function groupPieces(pieces: ShowcasePiece[]): ShowcaseGroup[] {
   const map = new Map<string, ShowcasePiece[]>();
   for (const piece of pieces) {
@@ -109,13 +109,16 @@ function folderCampaigns(project: Brand): ShowcaseCampaign[] {
   // Proyectos Behance: piezas reales DENTRO del sitio, sin botón externo.
   const gallery = behanceGalleries[project.slug];
   if (gallery) {
-    campaigns.push({
+    // Hero protagonista primero; el resto en grid curado, sin duplicar el hero.
+    const [galleryHero, ...galleryRest] = gallery.pieces;
+    campaigns.unshift({
       slug: "galeria",
       eyebrow: "Galería del proyecto",
       title: gallery.title,
       context: gallery.context,
-      pieces: gallery.pieces,
-      groups: groupPieces(gallery.pieces),
+      hero: galleryHero,
+      pieces: galleryRest,
+      groups: groupPieces(galleryRest),
     });
   } else if (!campaigns.length && project.behanceUrl) {
     campaigns.push({
@@ -183,7 +186,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   return (
     <CaseShowcase
       project={project}
-      heroImage={project.slug === RESOURCE_LIVING_SLUG ? resourceLivingCaseStudy.heroImage : curated?.heroImage}
+      heroImage={project.slug === RESOURCE_LIVING_SLUG ? resourceLivingCaseStudy.heroImage : curated?.heroImage ?? behanceGalleries[project.slug]?.pieces[0]?.src}
       campaigns={campaigns}
       previous={previous ? { slug: previous.slug, title: previous.title } : undefined}
       next={next ? { slug: next.slug, title: next.title } : undefined}

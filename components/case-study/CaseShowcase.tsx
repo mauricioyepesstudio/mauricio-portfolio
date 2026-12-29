@@ -61,7 +61,7 @@ export default function CaseShowcase({ project, heroImage, campaigns, previous, 
           >
             {hero ? (
               <>
-                <Image src={hero} alt={project.title} fill priority sizes="100vw" className="object-cover opacity-45" />
+                <Image src={hero} alt={project.title} fill priority sizes="100vw" className="object-cover opacity-60" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/10" />
               </>
             ) : null}
@@ -93,7 +93,7 @@ export default function CaseShowcase({ project, heroImage, campaigns, previous, 
 
         {/* Índice de campañas */}
         {campaigns.length > 1 ? (
-          <nav aria-label="Campañas" className="sticky top-24 z-20 mt-8 flex gap-2 overflow-x-auto rounded-full border border-white/10 bg-black/80 p-2 backdrop-blur">
+          <nav aria-label="Campañas" className="mt-8 flex gap-2 overflow-x-auto rounded-full border border-white/10 bg-black/80 p-2 backdrop-blur">
             {campaigns.map((campaign, index) => (
               <a key={campaign.slug} href={`#${campaign.slug}`} className="shrink-0 rounded-full px-4 py-2 text-xs uppercase tracking-[0.16em] text-bone transition-colors hover:bg-white/10 hover:text-paper">
                 {String(index + 1).padStart(2, "0")} · {campaign.title}
@@ -106,7 +106,7 @@ export default function CaseShowcase({ project, heroImage, campaigns, previous, 
         <section className="mt-14 space-y-20 sm:mt-20 sm:space-y-28">
           {campaigns.map((campaign, index) => {
             return (
-              <article key={campaign.slug} id={campaign.slug} className="scroll-mt-44">
+              <article key={campaign.slug} id={campaign.slug} className="scroll-mt-28">
                 <Reveal>
                   <header className="mb-7 grid gap-4 border-t border-white/10 pt-7 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,0.6fr)] lg:items-end">
                     <div className="flex items-start gap-4 sm:gap-6">

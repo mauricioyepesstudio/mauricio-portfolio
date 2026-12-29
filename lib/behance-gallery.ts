@@ -14,7 +14,7 @@ export const behanceGalleries: Record<string, BehanceGallery> = {
   "brow-daddy": {
     title: "Brow Daddy Anniversary",
     context:
-      "Campaña de aniversario Brow Daddy: hero, piezas sociales y newsletter como una sola familia visual dorada. Piezas reales del proyecto publicado en Behance, visibles aquí sin salir del sitio.",
+      "Campaña de aniversario Brow Daddy: hero y piezas sociales como una sola familia visual dorada. Piezas reales del proyecto publicado en Behance, visibles aquí sin salir del sitio.",
     pieces: [
       {
         src: "https://mir-s3-cdn-cf.behance.net/project_modules/disp_webp/ae7175180409579.650a5cdf46eb1.png",
@@ -34,11 +34,6 @@ export const behanceGalleries: Record<string, BehanceGallery> = {
       {
         src: "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/561e03180409579.650a5cdedd6d4.png",
         alt: "Brow Daddy Anniversary — pieza de campaña 4",
-        label: "Posts",
-      },
-      {
-        src: "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/441f48180409579.650a5cdede208.png",
-        alt: "Brow Daddy Anniversary — pieza de campaña 5",
         label: "Posts",
       },
     ],
