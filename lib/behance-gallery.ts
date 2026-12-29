@@ -31,11 +31,6 @@ export const behanceGalleries: Record<string, BehanceGallery> = {
         alt: "Brow Daddy Anniversary — pieza de campaña 3",
         label: "Posts",
       },
-      {
-        src: "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/561e03180409579.650a5cdedd6d4.png",
-        alt: "Brow Daddy Anniversary — pieza de campaña 4",
-        label: "Posts",
-      },
     ],
   },
 };
