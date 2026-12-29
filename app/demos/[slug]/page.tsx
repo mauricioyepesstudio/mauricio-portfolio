@@ -7,8 +7,6 @@ type Props = { params: Promise<{ slug: string }> };
 
 const find = (slug: string) => demos.find((d) => d.slug === slug);
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return demos.map((d) => ({ slug: d.slug }));
 }
