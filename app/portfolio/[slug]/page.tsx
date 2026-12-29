@@ -10,6 +10,7 @@ import { getlostCaseStudy } from "@/lib/case-studies/getlost";
 import type { CaseStudyData } from "@/lib/case-studies/case-study-data";
 import type { CampaignChapterData } from "@/lib/case-studies/types";
 import { clientLogos } from "@/lib/client-logos";
+import { behanceGalleries } from "@/lib/behance-gallery";
 import type { Brand } from "@/lib/projects/types";
 
 const CURATED: Record<string, CaseStudyData> = {
@@ -98,18 +99,33 @@ function folderCampaigns(project: Brand): ShowcaseCampaign[] {
   if (supporting.length) {
     campaigns.push({ slug: "selected-work", eyebrow: "Selected Work", title: "Selected Work", context: "Supporting identity, social and print pieces from the same brand system.", pieces: supporting, groups: groupPieces(supporting) });
   }
-  if (!campaigns.length && !project.behanceUrl && !project.behanceProjects?.length) {
+  if (!campaigns.length && !project.behanceUrl) {
     const logo = clientLogos.find((entry) => entry.caseStudySlug === project.slug)?.logo;
     if (logo) {
       const piece = { src: logo, alt: `${project.title} logo`, label: "Logo / Identidad" };
       campaigns.push({ slug: "identidad", eyebrow: "Identidad", title: "Identidad de marca", context: "Logo real de la marca dentro del sistema de clientes de Real Group. Las piezas de campaña se agregan aquí por tipo: empaques, sell sheet, website, videos, stories, posts y newsletters.", pieces: [piece], groups: [{ title: "Logo / Identidad", pieces: [piece] }] });
     }
   }
-  for (const bp of project.behanceProjects ?? []) {
-    campaigns.push({ slug: `behance-${bp.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`, eyebrow: `Behance · ${bp.section}${bp.inferred ? " · atribución inferida" : ""}`, title: bp.title, context: bp.context, pieces: [], groups: [{ title: bp.section, pieces: [] }], behanceUrl: bp.url });
-  }
-  if (!campaigns.length && project.behanceUrl) {
-    campaigns.push({ slug: "behance", eyebrow: "Behance", title: "Campaign Pieces", context: "Hero, social, newsletter and campaign pieces published on Behance.", pieces: [], behanceUrl: project.behanceUrl });
+  // Proyectos Behance: piezas reales DENTRO del sitio, sin botón externo.
+  const gallery = behanceGalleries[project.slug];
+  if (gallery) {
+    campaigns.push({
+      slug: "galeria",
+      eyebrow: "Galería del proyecto",
+      title: gallery.title,
+      context: gallery.context,
+      pieces: gallery.pieces,
+      groups: groupPieces(gallery.pieces),
+    });
+  } else if (!campaigns.length && project.behanceUrl) {
+    campaigns.push({
+      slug: "proyecto",
+      eyebrow: "Proyecto",
+      title: project.title,
+      context: project.excerpt,
+      pieces: [],
+      groups: [],
+    });
   }
   return campaigns;
 }
