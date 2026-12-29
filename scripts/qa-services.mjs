@@ -47,8 +47,8 @@ try {
   }
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce" });
   await page.goto(origin + "/portfolio/resource-living", { waitUntil: "domcontentloaded" });
-  await page.locator('nav[aria-label="Campaign menu"] a').first().waitFor();
-  const order = await page.locator('nav[aria-label="Campaign menu"] a').evaluateAll(a => a.map(e => e.getAttribute("href")));
+  await page.locator('nav[aria-label="Campañas"] a').first().waitFor();
+  const order = await page.locator('nav[aria-label="Campañas"] a').evaluateAll(a => a.map(e => e.getAttribute("href")));
   assert.deepEqual(order, ["#broward-palm-beach-campaign", "#get-3-free-estimates", "#pool-leads"]);
   for (const id of order) assert.equal(await page.locator(id).count(), 1);
   const sectionOrder = await page.locator('article[id]').evaluateAll(a => a.map(e => "#"+e.id).filter(id => ["#broward-palm-beach-campaign","#get-3-free-estimates","#pool-leads"].includes(id)));
@@ -56,7 +56,7 @@ try {
   const xml = await (await fetch(origin + "/sitemap.xml")).text();
   assert.equal(xml.split("/services</loc>").length - 1, 1);
   await page.goto(origin, { waitUntil: "domcontentloaded" });
-  assert.equal(await page.locator('main a[href="/services"]').count(), 1);
+  assert.equal(await page.locator('footer a[href="/services"]').count(), 1);
   await page.close();
   // Oferta fundador en español: precio, CTA de WhatsApp y tema preseleccionado en contacto.
   for (const width of [360, 1440]) {
@@ -66,9 +66,9 @@ try {
     assert.equal(await offer.locator("h1").count(), 1);
     assert.equal(await offer.locator('[lang="es"]').count(), 1);
     assert.ok((await offer.locator("main").innerText()).includes("$840"));
-    assert.equal(await offer.locator('a[href^="https://wa.me/17866041733?text="]').count(), 1);
+    assert.equal(await offer.locator('main a[href^="https://wa.me/17866041733?text="]').count(), 1);
     assert.equal(await offer.locator('a[href^="https://wa.me/17543675068"]').count(), 0);
-    const offerWhatsApp = new URL(await offer.locator('a[href^="https://wa.me/17866041733?text="]').getAttribute("href"));
+    const offerWhatsApp = new URL(await offer.locator('main a[href^="https://wa.me/17866041733?text="]').getAttribute("href"));
     assert.equal(offerWhatsApp.searchParams.get("text"), "Hola, quiero saber más del Arranque fundador de $840.");
     assert.ok(await offer.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.equal(await offer.locator("#faq-heading").count(), 1);
