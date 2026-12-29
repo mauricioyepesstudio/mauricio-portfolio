@@ -1,39 +1,100 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import {
+  motion,
+  useMotionValue,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 
 /**
- * Vitrina hero (corrección Mauricio 2026-12-29): en 1 segundo se entiende
- * qué vendemos — página web animada + Google + WhatsApp que agenda sola,
- * piloto $299/30 días. Logo completo real, grande y libre. Sin foto
- * repetida de Mauricio, sin cajas, sin gradiente oscuro total.
- * El teléfono muestra el sistema funcionando: web → Google → WhatsApp.
+ * Vitrina hero v2 (referencia Mauricio 2026-12-29, soft-shield stack):
+ * piso de animación premium sin copiar — capas suaves con profundidad,
+ * parallax con el mouse, tarjetas flotantes que se encienden en secuencia
+ * y tipografía protagonista. En 1 segundo: web animada + Google +
+ * WhatsApp agenda sola, piloto $299. Logo completo real, grande y libre.
  */
 
+const EASE = [0.16, 1, 0.3, 1] as const;
+
 const rise = {
-  hidden: { opacity: 0, y: 48 },
+  hidden: { opacity: 0, y: 56, filter: "blur(8px)" },
   show: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.9, delay: 0.15 + i * 0.14, ease: [0.16, 1, 0.3, 1] as const },
+    filter: "blur(0px)",
+    transition: { duration: 1.05, delay: 0.12 + i * 0.13, ease: EASE },
   }),
 };
 
-const steps = [
-  { label: "1 · Tu web animada", detail: "Se ve así de bien. Vende sola." },
-  { label: "2 · Te encuentran en Google", detail: "Apareces cuando buscan lo que vendes." },
-  { label: "3 · WhatsApp agenda solo", detail: "Contesta, agenda y confirma. ES/EN, 24/7." },
+const layers = [
+  { label: "WEB ANIMADA", detail: "Reserva tu cita en un toque", tone: "#f4f2ee", text: "#0a0a0a" },
+  { label: "GOOGLE", detail: "Te encuentran primero", tone: "#e9ddc8", text: "#0a0a0a" },
+  { label: "WHATSAPP", detail: "Cita confirmada ✓ Sin llamadas", tone: "#b08d57", text: "#0a0a0a" },
+];
+
+const marquee = [
+  "Web animada", "Google", "WhatsApp 24/7", "ES / EN", "Agenda sola",
+  "Piloto $299", "Marca", "Contenido", "Pauta", "Seguimiento",
 ];
 
 export default function RGEHero() {
+  const [active, setActive] = useState(0);
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const sx = useSpring(mx, { stiffness: 55, damping: 18, mass: 0.6 });
+  const sy = useSpring(my, { stiffness: 55, damping: 18, mass: 0.6 });
+  const backX = useTransform(sx, (v) => v * -18);
+  const backY = useTransform(sy, (v) => v * -12);
+  const frontX = useTransform(sx, (v) => v * 26);
+  const frontY = useTransform(sy, (v) => v * 16);
+  const tiltX = useTransform(sy, (v) => v * -7);
+  const tiltY = useTransform(sx, (v) => v * 9);
+
+  useEffect(() => {
+    const id = setInterval(() => setActive((a) => (a + 1) % layers.length), 2400);
+    return () => clearInterval(id);
+  }, []);
+
   return (
-    <section className="relative overflow-hidden bg-ink">
-      <div
+    <section
+      className="relative overflow-hidden bg-ink"
+      onMouseMove={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        mx.set((e.clientX - r.left) / r.width - 0.5);
+        my.set((e.clientY - r.top) / r.height - 0.5);
+      }}
+    >
+      {/* Atmósfera: resplandor dorado + estratos suaves en parallax */}
+      <motion.div
         aria-hidden
-        className="pointer-events-none absolute -right-40 top-0 h-[640px] w-[640px] rounded-full bg-gold/15 blur-[160px]"
+        style={{ x: backX, y: backY }}
+        className="pointer-events-none absolute -right-48 -top-32 h-[760px] w-[760px] rounded-full bg-gold/20 blur-[170px]"
       />
-      <div className="container-px relative z-10 mx-auto flex min-h-svh w-full max-w-[1600px] flex-col justify-center pb-16 pt-28 lg:pt-32">
+      <motion.svg
+        aria-hidden
+        style={{ x: backX, y: backY }}
+        className="pointer-events-none absolute -bottom-40 -left-40 w-[900px] opacity-50"
+        viewBox="0 0 900 420"
+        fill="none"
+      >
+        {[0, 1, 2, 3].map((i) => (
+          <motion.path
+            key={i}
+            d={`M-40 ${300 - i * 52} C 180 ${210 - i * 52}, 330 ${390 - i * 52}, 540 ${300 - i * 52} S 840 ${215 - i * 52}, 960 ${295 - i * 52}`}
+            stroke={i === 3 ? "#b08d57" : "#3a352c"}
+            strokeWidth={i === 3 ? 2.5 : 26}
+            strokeLinecap="round"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 1 }}
+            transition={{ duration: 2.2, delay: 0.3 + i * 0.22, ease: EASE }}
+          />
+        ))}
+      </motion.svg>
+
+      <div className="container-px relative z-10 mx-auto flex min-h-svh w-full max-w-[1600px] flex-col justify-center pb-20 pt-28 lg:pt-32">
         <motion.div custom={0} variants={rise} initial="hidden" animate="show">
           <Image
             src="/brand/rge/rge-lockup-white.png"
@@ -41,27 +102,26 @@ export default function RGEHero() {
             width={347}
             height={114}
             priority
-            className="h-auto w-[240px] sm:w-[320px] lg:w-[380px]"
+            className="h-auto w-[250px] sm:w-[340px] lg:w-[400px]"
           />
           <p className="mt-4 text-xs font-semibold uppercase tracking-[0.34em] text-gold">
             Agencia 360 · Miami
           </p>
         </motion.div>
 
-        <div className="mt-10 grid items-center gap-14 lg:grid-cols-12">
+        <div className="mt-12 grid items-center gap-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <motion.h1
               custom={1}
               variants={rise}
               initial="hidden"
               animate="show"
-              className="text-[clamp(3.2rem,9vw,8.5rem)] font-black leading-[0.92] tracking-tight text-paper"
+              className="text-[clamp(3.4rem,9.5vw,9rem)] font-black leading-[0.9] tracking-tight text-paper"
             >
               Tu negocio
               <br />
               <span className="text-gold">agenda solo.</span>
             </motion.h1>
-
             <motion.p
               custom={2}
               variants={rise}
@@ -72,7 +132,6 @@ export default function RGEHero() {
               Página web animada + Google + WhatsApp que contesta y agenda
               clientes por ti, en español e inglés, a toda hora.
             </motion.p>
-
             <motion.p
               custom={3}
               variants={rise}
@@ -82,7 +141,6 @@ export default function RGEHero() {
             >
               Piloto Atención que no duerme: $299 / 30 días, sin permanencia.
             </motion.p>
-
             <motion.div
               custom={4}
               variants={rise}
@@ -94,18 +152,17 @@ export default function RGEHero() {
                 href="https://wa.me/17866041733?text=MARCA"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-14 items-center justify-center rounded-full bg-gold px-10 py-4 text-base font-bold text-black transition hover:scale-105"
+                className="inline-flex min-h-14 items-center justify-center rounded-full bg-gold px-10 py-4 text-base font-bold text-black transition duration-300 hover:scale-[1.04]"
               >
                 Escribe MARCA por WhatsApp
               </a>
               <a
                 href="#demos"
-                className="inline-flex min-h-14 items-center justify-center rounded-full border border-paper/40 px-10 py-4 text-base font-semibold text-paper transition hover:border-gold hover:text-gold"
+                className="inline-flex min-h-14 items-center justify-center rounded-full border border-paper/40 px-10 py-4 text-base font-semibold text-paper transition duration-300 hover:border-gold hover:text-gold"
               >
                 Ver demos animadas ↓
               </a>
             </motion.div>
-
             <motion.p
               custom={5}
               variants={rise}
@@ -117,70 +174,81 @@ export default function RGEHero() {
             </motion.p>
           </div>
 
-          {/* El sistema funcionando, en vivo */}
-          <motion.div
-            custom={3}
-            variants={rise}
-            initial="hidden"
-            animate="show"
-            className="lg:col-span-5"
-          >
-            <div className="mx-auto w-full max-w-[380px] rounded-[2.6rem] border border-paper/25 bg-black p-3 shadow-[0_40px_120px_rgba(176,141,87,0.25)]">
-              <div className="overflow-hidden rounded-[2rem] bg-[#111]">
-                <div className="bg-paper px-5 pb-5 pt-6 text-black">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-gold">
-                    Tu web animada
-                  </p>
-                  <p className="mt-2 text-3xl font-black leading-none">
-                    Reserva tu cita
-                    <br />
-                    en un toque.
-                  </p>
-                  <span className="mt-4 inline-block rounded-full bg-black px-5 py-2.5 text-sm font-bold text-paper">
-                    Reservar por WhatsApp
-                  </span>
-                </div>
-                <div className="space-y-3 px-5 py-5">
-                  <motion.div
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 1.1, duration: 0.6 }}
-                    className="max-w-[85%] rounded-2xl rounded-bl-sm bg-[#1f2c34] px-4 py-3 text-[15px] leading-6 text-paper"
+          {/* Pila flotante del sistema: web → Google → WhatsApp */}
+          <div className="lg:col-span-5" style={{ perspective: 1200 }}>
+            <motion.div
+              initial={{ opacity: 0, y: 80 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1.2, delay: 0.55, ease: EASE }}
+              style={{ x: frontX, y: frontY, rotateX: tiltX, rotateY: tiltY, transformStyle: "preserve-3d" }}
+              className="relative mx-auto h-[560px] w-full max-w-[440px] sm:h-[620px]"
+            >
+              {layers.map((l, i) => {
+                const isActive = active === i;
+                return (
+                  <motion.article
+                    key={l.label}
+                    animate={{
+                      y: i * 152 - (isActive ? 26 : 0),
+                      scale: isActive ? 1.04 : 0.97,
+                      rotate: (i - 1) * 2.2,
+                      opacity: 1,
+                    }}
+                    transition={{ type: "spring", stiffness: 90, damping: 17, mass: 0.9 }}
+                    style={{
+                      zIndex: isActive ? 30 : 10 + i,
+                      background: l.tone,
+                      color: l.text,
+                      transform: `translateZ(${i * 34}px)`,
+                    }}
+                    className="absolute left-0 right-0 top-0 rounded-[2rem] p-7 shadow-[0_50px_110px_rgba(0,0,0,0.55)]"
                   >
-                    Hola, ¿tienen cita para mañana?
-                  </motion.div>
-                  <motion.div
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 1.9, duration: 0.6 }}
-                    className="ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-[#005c4b] px-4 py-3 text-[15px] leading-6 text-paper"
-                  >
-                    Claro. Mañana 10:30 a.m. ¿Te lo confirmo?
-                  </motion.div>
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 2.7, duration: 0.5 }}
-                    className="flex items-center gap-2 pt-1 text-base font-bold text-emerald-400"
-                  >
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-400 text-sm font-black text-black">
-                      ✓
-                    </span>
-                    Cita confirmada. Sin llamadas.
-                  </motion.div>
-                </div>
-              </div>
-            </div>
-            <ul className="mx-auto mt-8 max-w-[420px] space-y-4">
-              {steps.map((s) => (
-                <li key={s.label} className="border-l-2 border-gold pl-4">
-                  <p className="font-bold text-paper">{s.label}</p>
-                  <p className="text-sm text-bone">{s.detail}</p>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
+                    <p className="text-[11px] font-black uppercase tracking-[0.3em] opacity-60">
+                      {i + 1} · {l.label}
+                    </p>
+                    <p className="mt-3 text-[clamp(1.55rem,3vw,2.15rem)] font-black leading-[1.02] tracking-tight">
+                      {l.detail}
+                    </p>
+                    {i === 0 && (
+                      <span className="mt-5 inline-block rounded-full bg-black px-5 py-2.5 text-sm font-bold text-paper">
+                        Reservar por WhatsApp
+                      </span>
+                    )}
+                    {i === 1 && (
+                      <p className="mt-4 text-base font-bold">★★★★★ <span className="opacity-60">cuando buscan lo que vendes</span></p>
+                    )}
+                    {i === 2 && (
+                      <p className="mt-4 text-base font-bold">Contesta, agenda y confirma. ES/EN, 24/7.</p>
+                    )}
+                  </motion.article>
+                );
+              })}
+              <motion.div
+                aria-hidden
+                animate={{ y: [0, -12, 0] }}
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute -bottom-4 right-2 z-40 rounded-full bg-paper px-6 py-3 text-sm font-black text-black shadow-2xl"
+              >
+                Piloto $299 · 30 días
+              </motion.div>
+            </motion.div>
+          </div>
         </div>
+      </div>
+
+      {/* Marquesina de servicios */}
+      <div className="relative z-10 overflow-hidden border-t border-paper/10 py-5">
+        <motion.div
+          className="flex w-max gap-10 whitespace-nowrap"
+          animate={{ x: ["0%", "-50%"] }}
+          transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+        >
+          {[...marquee, ...marquee].map((m, i) => (
+            <span key={i} className="text-sm font-bold uppercase tracking-[0.24em] text-bone">
+              {m} <span className="ml-10 text-gold">✦</span>
+            </span>
+          ))}
+        </motion.div>
       </div>
     </section>
   );
