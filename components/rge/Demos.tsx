@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 /**
@@ -58,6 +59,11 @@ const demos = [
 ];
 
 export default function Demos() {
+  const [active, setActive] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setActive((a) => (a + 1) % demos.length), 2600);
+    return () => clearInterval(id);
+  }, []);
   return (
     <section id="demos" className="bg-ink py-24 lg:py-32">
       <div className="container-px mx-auto w-full max-w-[1600px]">
@@ -81,10 +87,10 @@ export default function Demos() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.7, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="group"
+              className="group" onMouseEnter={() => setActive(i)}
             >
               <div
-                className={`flex aspect-[9/16] flex-col justify-between overflow-hidden rounded-[1.8rem] p-6 transition duration-500 group-hover:-translate-y-2 ${d.bg}`}
+                className={`flex aspect-[9/16] flex-col justify-between overflow-hidden rounded-[1.8rem] p-6 transition-all duration-700 ${active === i ? "-translate-y-3 shadow-[0_36px_80px_rgba(176,141,87,0.4)] ring-2 ring-gold" : "opacity-80"} ${d.bg}`}
               >
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-[0.26em] opacity-70">
