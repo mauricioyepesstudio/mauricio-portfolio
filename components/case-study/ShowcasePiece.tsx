@@ -78,15 +78,26 @@ export default function ShowcasePiece({
             aria-label={`Ver pieza completa: ${piece.alt}`}
             className="block w-full cursor-zoom-in"
           >
-            <span className={`relative block w-full ${large ? "aspect-[16/10]" : "aspect-[4/5]"}`}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
+            {large ? (
+              /* Hero: pieza completa a su proporción natural, sin recorte. */
+              // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={piece.src}
                 alt={piece.alt}
                 loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.04]"
+                className="mx-auto h-auto max-h-[85vh] w-full object-contain"
               />
-            </span>
+            ) : (
+              <span className="relative block aspect-[4/5] w-full">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={piece.src}
+                  alt={piece.alt}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.04]"
+                />
+              </span>
+            )}
           </button>
           {piece.label ? (
             <figcaption className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-black/70 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-white backdrop-blur">

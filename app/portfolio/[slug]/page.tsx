@@ -186,7 +186,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   return (
     <CaseShowcase
       project={project}
-      heroImage={project.slug === RESOURCE_LIVING_SLUG ? resourceLivingCaseStudy.heroImage : curated?.heroImage ?? behanceGalleries[project.slug]?.pieces[0]?.src}
+      heroImage={project.slug === RESOURCE_LIVING_SLUG ? resourceLivingCaseStudy.heroImage : curated?.heroImage}
       campaigns={campaigns}
       previous={previous ? { slug: previous.slug, title: previous.title } : undefined}
       next={next ? { slug: next.slug, title: next.title } : undefined}
