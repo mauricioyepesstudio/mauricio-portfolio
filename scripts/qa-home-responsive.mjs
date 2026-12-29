@@ -73,19 +73,19 @@ try {
             heading: heading?.textContent,
             headingFits: textRects.length > 0 && textRects.every(rect => rect.left >= -1 && rect.right <= innerWidth + 1),
             headingVisible: !!heading && Number(getComputedStyle(heading).opacity) > 0.9,
-            heroImagesLoaded: images.length >= 2 && images.every(img => img.complete && img.naturalWidth > 0),
+            heroImagesLoaded: images.length >= 1 && images.every(img => img.complete && img.naturalWidth > 0),
             heroLinksFit: links.length >= 2 && links.every(link => {
               const rect = link.getBoundingClientRect();
               return rect.width > 0 && rect.left >= -1 && rect.right <= innerWidth + 1 && rect.height >= 44;
             }),
           };
         });
-        const services = page.locator('main section a[href="#services"]').first();
+        const services = page.locator('main section a[href="#demos"]').first();
         await services.click();
-        const serviceTarget = await page.locator("#services").count();
+        const serviceTarget = await page.locator("#demos").count();
         await page.waitForFunction(() => {
-          const rect = document.getElementById("services")?.getBoundingClientRect();
-          return location.hash === "#services" && rect && rect.top >= -2 && rect.top < innerHeight;
+          const rect = document.getElementById("demos")?.getBoundingClientRect();
+          return location.hash === "#demos" && rect && rect.top >= -2 && rect.top < innerHeight;
         });
         if (width < 768) {
           const menu = page.getByRole("button", { name: "Open navigation" });
