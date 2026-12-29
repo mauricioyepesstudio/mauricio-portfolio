@@ -11,20 +11,22 @@ let browser;
 try{
  let ready=false;for(let i=0;i<100;i++){try{ready=(await fetch(base)).ok;}catch{}if(ready)break;await delay(300);}assert.ok(ready);
  browser=await chromium.launch();
- const names=fs.readdirSync(".next/server/app/portfolio").filter(x=>x.endsWith(".html")&&fs.readFileSync(".next/server/app/portfolio/"+x,"utf8").includes("newsletter-frame"));
+ const viewer='[aria-label^="Newsletter completo"]';
+ const names=fs.readdirSync(".next/server/app/portfolio").filter(x=>x.endsWith(".html")&&fs.readFileSync(".next/server/app/portfolio/"+x,"utf8").includes('aria-label="Newsletter completo'));
  assert.ok(names.length>0);
  for(const name of names){
   for(const width of [390,1440]){
    const page=await browser.newPage({viewport:{width,height:1000},reducedMotion:"reduce"});
    assert.equal((await page.goto(base+"/portfolio/"+name.replace(".html",""),{waitUntil:"domcontentloaded"})).status(),200);
-   await page.locator(".newsletter-frame").first().waitFor({state:"attached"});
+   await page.locator(viewer).first().waitFor({state:"attached"});
    await page.evaluate(()=>document.fonts.ready);
-   const frames=await page.locator(".newsletter-frame").evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect(),article=n.closest("article").getBoundingClientRect();return {left:r.left,top:r.top,width:r.width,right:r.right,articleWidth:article.width};}));
-   assert.ok(frames.every(f=>f.width>=f.articleWidth-4),name+" full content width");
-   const byChapter=await page.locator("article[id]").evaluateAll(nodes=>nodes.map(a=>[...a.querySelectorAll(".newsletter-frame")].map(n=>{const r=n.getBoundingClientRect();return {left:r.left,top:r.top,bottom:r.bottom};})));
-   for(const group of byChapter){for(let i=1;i<group.length;i++){assert.ok(Math.abs(group[i].left-group[i-1].left)<2);assert.ok(group[i].top>=group[i-1].bottom);}}
+   const widths=await page.locator(viewer).evaluateAll(nodes=>nodes.filter(n=>!n.closest("details:not([open])")).map(n=>({width:n.getBoundingClientRect().width,article:n.closest("article").getBoundingClientRect().width})));
+   assert.ok(widths.length>0&&widths.every(f=>f.width>=Math.min(f.article-4,250)&&f.width<=f.article+1),name+" readable viewer width");
+   const first=page.locator(viewer).first();
+   await first.scrollIntoViewIfNeeded();
+   await first.locator("img").evaluate(i=>i.decode());
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+" overflow");
-   console.log(name,width,frames.length+" full-width stacked newsletters PASS");
+   console.log(name,width,widths.length+" newsletter viewers PASS");
    await page.close();
   }
  }
@@ -39,9 +41,11 @@ try{
  console.log("Campaign kit, six PNG downloads and mobile layout PASS");
  await page.goto(base+"/portfolio/microbeau",{waitUntil:"domcontentloaded"});
  await page.setViewportSize({width:1440,height:1100});
- await page.locator(".newsletter-frame").first().scrollIntoViewIfNeeded();
- await page.waitForTimeout(1800);
- assert.ok(await page.locator(".newsletter-frame").first().evaluate(n=>Number(getComputedStyle(n.closest(".reveal")).opacity)>0.99),"Newsletter reveal visible");
+ await page.locator('[aria-label^="Newsletter completo"]').first().scrollIntoViewIfNeeded();
+ await page.getByRole("button",{name:/^Expandir newsletter/}).first().click();
+ await page.getByRole("dialog").waitFor();
+ await page.keyboard.press("Escape");
+ await page.getByRole("dialog").waitFor({state:"detached"});
  await page.screenshot({path:process.env.QA_SCREENSHOT||"newsletter-qa.png"});
  await page.close();
 }finally{await browser?.close();server.kill();}
