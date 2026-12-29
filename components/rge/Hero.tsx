@@ -1,120 +1,187 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 
-const container = {
-  hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.2,
-    },
-  },
-};
+/**
+ * Vitrina hero (corrección Mauricio 2026-12-29): en 1 segundo se entiende
+ * qué vendemos — página web animada + Google + WhatsApp que agenda sola,
+ * piloto $299/30 días. Logo completo real, grande y libre. Sin foto
+ * repetida de Mauricio, sin cajas, sin gradiente oscuro total.
+ * El teléfono muestra el sistema funcionando: web → Google → WhatsApp.
+ */
 
-const line = {
-  hidden: { opacity: 0, y: 60 },
-  show: {
+const rise = {
+  hidden: { opacity: 0, y: 48 },
+  show: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 1, ease: [0.16, 1, 0.3, 1] as const },
-  },
+    transition: { duration: 0.9, delay: 0.15 + i * 0.14, ease: [0.16, 1, 0.3, 1] as const },
+  }),
 };
+
+const steps = [
+  { label: "1 · Tu web animada", detail: "Se ve así de bien. Vende sola." },
+  { label: "2 · Te encuentran en Google", detail: "Apareces cuando buscan lo que vendes." },
+  { label: "3 · WhatsApp agenda solo", detail: "Contesta, agenda y confirma. ES/EN, 24/7." },
+];
 
 export default function RGEHero() {
   return (
-    <section className="relative overflow-hidden bg-radial-fade flex items-center ">
-      <div className="absolute inset-0 bg-grid-white/[0.02]" />
+    <section className="relative overflow-hidden bg-ink">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-40 top-0 h-[640px] w-[640px] rounded-full bg-gold/15 blur-[160px]"
+      />
+      <div className="container-px relative z-10 mx-auto flex min-h-svh w-full max-w-[1600px] flex-col justify-center pb-16 pt-28 lg:pt-32">
+        <motion.div custom={0} variants={rise} initial="hidden" animate="show">
+          <Image
+            src="/brand/rge/rge-lockup-white.png"
+            alt="Real Group Entertainment"
+            width={347}
+            height={114}
+            priority
+            className="h-auto w-[240px] sm:w-[320px] lg:w-[380px]"
+          />
+          <p className="mt-4 text-xs font-semibold uppercase tracking-[0.34em] text-gold">
+            Agencia 360 · Miami
+          </p>
+        </motion.div>
 
-      <div className="container-px max-w-[1600px] mx-auto w-full relative z-10 pt-32 pb-14 lg:pt-36 lg:pb-16">
-        <div className="grid grid-cols-12 gap-y-10 lg:gap-x-20 items-center">
-          {/* LEFT */}
-          <div className="col-span-12 min-w-0 lg:col-span-6">
-            <motion.div
-              variants={container}
+        <div className="mt-10 grid items-center gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <motion.h1
+              custom={1}
+              variants={rise}
               initial="hidden"
               animate="show"
-              className="space-y-8"
+              className="text-[clamp(3.2rem,9vw,8.5rem)] font-black leading-[0.92] tracking-tight text-paper"
             >
-              <motion.div variants={line} className="flex items-center gap-4">
-                <Image
-                  src="/brand/rge/rge-mark-white.png"
-                  alt="Real Group Entertainment"
-                  width={56}
-                  height={62}
-                  className="h-12 w-auto shrink-0 sm:h-14"
-                />
-                <div className="min-w-0">
-                  <p className="break-words text-sm uppercase tracking-[0.2em] text-paper">
-                    Real Group Entertainment
-                  </p>
-                  <p className="text-xs text-bone">by Mauricio Yepes</p>
-                </div>
-              </motion.div>
+              Tu negocio
+              <br />
+              <span className="text-gold">agenda solo.</span>
+            </motion.h1>
 
-              <motion.span
-                variants={line}
-                className="inline-flex max-w-full items-center gap-2 rounded-full border border-line px-4 py-2 text-center text-xs uppercase tracking-[0.2em] sm:tracking-[0.3em] text-bone"
-              >
-                Miami • 360 Marketing Agency
-              </motion.span>
+            <motion.p
+              custom={2}
+              variants={rise}
+              initial="hidden"
+              animate="show"
+              className="mt-8 max-w-2xl text-xl font-medium leading-9 text-paper sm:text-2xl sm:leading-10"
+            >
+              Página web animada + Google + WhatsApp que contesta y agenda
+              clientes por ti, en español e inglés, a toda hora.
+            </motion.p>
 
-              <motion.h1
-                variants={line}
-                className="text-5xl sm:text-6xl md:text-7xl xl:text-8xl font-semibold leading-[0.94] tracking-tight text-paper"
-              >
-                Your brand, content, website and{" "}
-                <span className="font-serif italic text-gold">ads</span>. One team.
-              </motion.h1>
+            <motion.p
+              custom={3}
+              variants={rise}
+              initial="hidden"
+              animate="show"
+              className="mt-6 text-lg font-semibold text-gold"
+            >
+              Piloto Atención que no duerme: $299 / 30 días, sin permanencia.
+            </motion.p>
 
-              <motion.p
-                variants={line}
-                className="max-w-xl text-base sm:text-lg leading-7 sm:leading-8 text-bone"
+            <motion.div
+              custom={4}
+              variants={rise}
+              initial="hidden"
+              animate="show"
+              className="mt-10 flex flex-col gap-4 sm:flex-row"
+            >
+              <a
+                href="https://wa.me/17866041733?text=MARCA"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-14 items-center justify-center rounded-full bg-gold px-10 py-4 text-base font-bold text-black transition hover:scale-105"
               >
-                Agencia 360 en Miami. Marca, contenido, web, pauta y atención
-                ES/EN que convierte en clientes.
-              </motion.p>
-
-              <motion.div
-                variants={line}
-                className="flex flex-col sm:flex-row gap-4 pt-4"
+                Escribe MARCA por WhatsApp
+              </a>
+              <a
+                href="#demos"
+                className="inline-flex min-h-14 items-center justify-center rounded-full border border-paper/40 px-10 py-4 text-base font-semibold text-paper transition hover:border-gold hover:text-gold"
               >
-                <a
-                  href="#brief"
-                  className="inline-flex min-h-11 items-center justify-center rounded-full bg-paper px-8 py-4 text-sm font-medium text-black transition hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
-                >
-                  Cotiza tu sistema — brief de 1 minuto
-                </a>
-                <a
-                  href="https://wa.me/17866041733?text=MARCA"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center justify-center rounded-full border border-line px-8 py-4 text-sm font-medium text-paper transition hover:border-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
-                >
-                  WhatsApp MARCA
-                </a>
-              </motion.div>
+                Ver demos animadas ↓
+              </a>
             </motion.div>
+
+            <motion.p
+              custom={5}
+              variants={rise}
+              initial="hidden"
+              animate="show"
+              className="mt-8 text-sm text-bone"
+            >
+              No te lo describimos: te lo mostramos hecho antes de que pagues.
+            </motion.p>
           </div>
 
-          {/* RIGHT — Mauricio's photo */}
-          <div className="col-span-12 lg:col-span-6 relative flex items-end justify-center lg:justify-end min-h-[260px] sm:min-h-[380px] lg:min-h-[520px]">
-            <div className="absolute h-[300px] w-[300px] sm:h-[560px] sm:w-[560px] rounded-full bg-white/5 blur-[140px]" />
-            <Image
-              src="/images/mauricio.png"
-              alt="Mauricio Yepes"
-              width={900}
-              height={1200}
-              priority
-              className="relative z-10 w-[220px] sm:w-[300px] md:w-[380px] lg:w-[430px] h-auto object-contain mx-auto"
-            />
-          </div>
-
+          {/* El sistema funcionando, en vivo */}
+          <motion.div
+            custom={3}
+            variants={rise}
+            initial="hidden"
+            animate="show"
+            className="lg:col-span-5"
+          >
+            <div className="mx-auto w-full max-w-[380px] rounded-[2.6rem] border border-paper/25 bg-black p-3 shadow-[0_40px_120px_rgba(176,141,87,0.25)]">
+              <div className="overflow-hidden rounded-[2rem] bg-[#111]">
+                <div className="bg-paper px-5 pb-5 pt-6 text-black">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-gold">
+                    Tu web animada
+                  </p>
+                  <p className="mt-2 text-3xl font-black leading-none">
+                    Reserva tu cita
+                    <br />
+                    en un toque.
+                  </p>
+                  <span className="mt-4 inline-block rounded-full bg-black px-5 py-2.5 text-sm font-bold text-paper">
+                    Reservar por WhatsApp
+                  </span>
+                </div>
+                <div className="space-y-3 px-5 py-5">
+                  <motion.div
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 1.1, duration: 0.6 }}
+                    className="max-w-[85%] rounded-2xl rounded-bl-sm bg-[#1f2c34] px-4 py-3 text-[15px] leading-6 text-paper"
+                  >
+                    Hola, ¿tienen cita para mañana?
+                  </motion.div>
+                  <motion.div
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 1.9, duration: 0.6 }}
+                    className="ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-[#005c4b] px-4 py-3 text-[15px] leading-6 text-paper"
+                  >
+                    Claro. Mañana 10:30 a.m. ¿Te lo confirmo?
+                  </motion.div>
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 2.7, duration: 0.5 }}
+                    className="flex items-center gap-2 pt-1 text-base font-bold text-emerald-400"
+                  >
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-400 text-sm font-black text-black">
+                      ✓
+                    </span>
+                    Cita confirmada. Sin llamadas.
+                  </motion.div>
+                </div>
+              </div>
+            </div>
+            <ul className="mx-auto mt-8 max-w-[420px] space-y-4">
+              {steps.map((s) => (
+                <li key={s.label} className="border-l-2 border-gold pl-4">
+                  <p className="font-bold text-paper">{s.label}</p>
+                  <p className="text-sm text-bone">{s.detail}</p>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
         </div>
       </div>
-
     </section>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Instrument_Serif } from "next/font/google";
+import { Noto_Sans_Display, Instrument_Serif } from "next/font/google";
 import { MotionConfig } from "framer-motion";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
@@ -8,8 +8,11 @@ import Footer from "@/components/Footer";
 import PageTransition from "@/components/PageTransition";
 import { SITE_URL } from "@/lib/site";
 
-const inter = Inter({
+// Fuente definida Real Group (2026-12-28): Noto Sans Display,
+// Black titulares / Medium cuerpo / SemiBold CTA.
+const inter = Noto_Sans_Display({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
   variable: "--font-inter",
   display: "swap",
 });
