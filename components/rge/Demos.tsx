@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { demoImages } from "./demoImages";
+import Link from "next/link";
+import { demos } from "@/lib/demos";
 
 /**
  * Demos que MUESTRAN la web del oficio (corrección 2026-12-29).
@@ -12,59 +13,6 @@ import { demoImages } from "./demoImages";
  * de navegación, titular, oferta y botón WhatsApp. Sin nombres de
  * empresas prospecto.
  */
-
-const demos = [
-  {
-    trade: "Clínica dental",
-    img: demoImages.dental,
-    alt: "Paciente sonriendo en clínica dental luminosa",
-    headline: "Tu sonrisa nueva empieza con evaluación gratis",
-    offer: "Implantes con financiamiento · Limpieza $55",
-    cta: "Reservar por WhatsApp",
-    accent: "bg-[#0e7c86]",
-    phrase: "Citas sin llamadas",
-  },
-  {
-    trade: "Techos / Roofing",
-    img: demoImages.roofing,
-    alt: "Casa de tejas en Miami al atardecer",
-    headline: "La tormenta no espera. Tu techo tampoco",
-    offer: "Estimado gratis en 24 horas",
-    cta: "Pedir estimado",
-    accent: "bg-[#c46a12]",
-    phrase: "Tu techo, en Google",
-  },
-  {
-    trade: "Aire acondicionado",
-    img: demoImages.hvac,
-    alt: "Técnico reparando unidad de aire acondicionado",
-    headline: "Son las 2 a.m. y el aire dejó de enfriar",
-    offer: "Servicio 24/7 en Miami y Hialeah",
-    cta: "Pedir servicio",
-    accent: "bg-[#1450c8]",
-    phrase: "Clientes 24/7",
-  },
-  {
-    trade: "Mudanzas",
-    img: demoImages.mudanzas,
-    alt: "Equipo de mudanzas cargando cajas en el camión",
-    headline: "¿Te mudas este fin de semana?",
-    offer: "Cotización en minutos, sin llamadas",
-    cta: "Cotizar mi mudanza",
-    accent: "bg-black",
-    phrase: "Cotizaciones solas",
-  },
-  {
-    trade: "Belleza / Spa",
-    img: demoImages.belleza,
-    alt: "Salón de belleza premium con espejos dorados",
-    headline: "Tu cita de belleza, a un toque",
-    offer: "Reserva por WhatsApp en segundos",
-    cta: "Reservar mi cita",
-    accent: "bg-[#b08d57]",
-    phrase: "Reservas a un toque",
-  },
-];
 
 export default function Demos() {
   const [active, setActive] = useState(0);
@@ -98,8 +46,11 @@ export default function Demos() {
               className="group"
               onMouseEnter={() => setActive(i)}
             >
-              <div
-                className={`overflow-hidden rounded-[1.8rem] bg-white text-[#101418] shadow-2xl transition-all duration-700 ${
+              <Link
+                href={`/demos/${d.slug}`}
+                aria-label={`Abrir la demo de ${d.trade}`}
+                onFocus={() => setActive(i)}
+                className={`block overflow-hidden rounded-[1.8rem] bg-white text-[#101418] shadow-2xl transition-all duration-700 ${
                   active === i
                     ? "-translate-y-3 shadow-[0_36px_80px_rgba(176,141,87,0.45)] ring-2 ring-gold"
                     : "opacity-90"
@@ -143,7 +94,7 @@ export default function Demos() {
                     {d.cta}
                   </span>
                 </div>
-              </div>
+              </Link>
             </motion.article>
           ))}
         </div>

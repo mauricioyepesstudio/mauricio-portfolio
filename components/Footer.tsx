@@ -29,11 +29,16 @@ export default function Footer() {
                 </Link>
               </li>
               <li><Link href="/services" className="text-bone hover:text-paper transition-colors">Services & Plans</Link></li>
-              {/* Paid founder offer (m-076): reachable from every page, not only /services. */}
+              {/* Oferta de entrada vigente: piloto de WhatsApp (misma del inicio). */}
               <li>
-                <Link href="/arranque" className="text-bone hover:text-paper transition-colors">
-                  Founder launch · $840
-                </Link>
+                <a
+                  href={`https://wa.me/17866041733?text=${encodeURIComponent("Hola, quiero el piloto de WhatsApp de $299 por 30 días.")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-bone hover:text-paper transition-colors"
+                >
+                  Piloto WhatsApp · $299 / 30 días
+                </a>
               </li>
               <li>
                 <Link href="/about" className="text-bone hover:text-paper transition-colors">

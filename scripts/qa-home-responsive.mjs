@@ -20,7 +20,7 @@ try {
   }
   assert.ok(ready, "Production server did not become ready");
   browser = await chromium.launch();
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://mauricio-portfolio-v2.vercel.app").replace(/\/+$/, "");
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://realgroupentertainment.com").replace(/\/+$/, "");
   const sitemapResponse = await fetch(`${origin}/sitemap.xml`);
   const buildingResponse = await fetch(`${origin}/building`);
   assert.equal(sitemapResponse.status, 200, "Generated sitemap must load");
