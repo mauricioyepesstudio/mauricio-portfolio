@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import KitStudio from "@/components/rge/KitStudio";
 import { T } from "@/components/i18n/Lang";
 import { pageMetadata } from "@/lib/seo";
 
@@ -39,6 +40,9 @@ export default function KitsPage() {
           <p className="mt-4 text-sm font-semibold text-gold">
             <T k="Precio de lanzamiento: $19 (normal $27). El código se aplica solo." />
           </p>
+          <a href="#estudio" className="mt-6 inline-flex min-h-11 items-center rounded-full border border-gold px-6 font-semibold text-gold hover:bg-gold hover:text-black">
+            <T k="Ver la Colección Negro y Oro ↓" />
+          </a>
         </Reveal>
 
         <Reveal delay={0.1}>
@@ -71,6 +75,8 @@ export default function KitsPage() {
             </li>
           </ul>
         </Reveal>
+
+        <KitStudio />
 
         <div className="mt-14 max-w-2xl space-y-3 border-t border-line pt-8 text-sm leading-6 text-bone">
           <p><T k="Pago seguro con tarjeta en Stripe. El cargo aparece en tu estado de cuenta como REAL GROUP." /></p>
