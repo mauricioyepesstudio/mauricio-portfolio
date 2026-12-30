@@ -1,0 +1,185 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
+import { demos } from "@/lib/demos";
+
+/**
+ * Sistemas que Real Group construye para el negocio del cliente.
+ * Sigue a UN cliente de principio a fin y luego muestra cada módulo.
+ * Todas las pantallas son ilustrativas: nombres y cifras de ejemplo.
+ */
+
+const WA = "https://wa.me/17866041733?text=";
+
+const industries = [
+  { name: "Construcción", ask: "Necesito estimado para remodelar la cocina", client: "Carlos R.", job: "Remodelación de cocina", price: "$8,400", visit: "Visita · mar 10:00" },
+  { name: "Aire acondicionado", ask: "Mi aire dejó de enfriar", client: "Ana M.", job: "Reparación de A/C", price: "$380", visit: "Técnico · hoy 3:00" },
+  { name: "Dental", ask: "Quiero una cita para implantes", client: "Luisa P.", job: "Evaluación de implantes", price: "$1,900", visit: "Cita · jue 9:30" },
+  { name: "Mudanzas", ask: "Me mudo el sábado, ¿cuánto cuesta?", client: "Jorge T.", job: "Mudanza de 2 cuartos", price: "$720", visit: "Camión · sáb 8:00" },
+];
+
+const steps = ["Te escribe", "Queda registrado", "Recibe tu precio", "Se agenda", "Te paga"];
+
+const solutions = [
+  { title: "Clientes (CRM)", line: "No se te pierde ningún interesado.", rows: [["Nuevo", "4"], ["Cotizado", "7"], ["Ganado", "3"]] },
+  { title: "Cotizaciones y cobros", line: "Envías el precio y te pagan en línea.", rows: [["Cotización #104", "Enviada"], ["Anticipo", "Pagado"], ["Saldo", "Pendiente"]] },
+  { title: "Agenda y WhatsApp", line: "Te agendan aunque estés ocupado.", rows: [["9:00", "Confirmada"], ["11:30", "Confirmada"], ["3:00", "Por confirmar"]] },
+  { title: "Trabajos y rutas", line: "Sabes dónde está tu equipo y qué falta.", rows: [["Equipo 1", "En camino"], ["Equipo 2", "En obra"], ["Equipo 3", "Terminado"]] },
+  { title: "Portal del cliente", line: "Tu cliente ve su proyecto sin llamarte.", rows: [["Planos", "Aprobados"], ["Avance", "60%"], ["Fotos", "12 nuevas"]] },
+  { title: "Soporte", line: "Cada reclamo tiene dueño y fecha.", rows: [["Garantía", "Asignado"], ["Cambio de cita", "Resuelto"], ["Factura", "En revisión"]] },
+];
+
+const connects = ["WhatsApp", "Gmail", "Google Calendar", "Stripe", "QuickBooks", "Google Business"];
+
+export default function Solutions() {
+  const [ind, setInd] = useState(0);
+  const [step, setStep] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const reduce = useReducedMotion();
+  const d = industries[ind];
+
+  useEffect(() => {
+    if (reduce || paused) return;
+    const id = setInterval(() => setStep((s) => (s + 1) % steps.length), 2600);
+    return () => clearInterval(id);
+  }, [reduce, paused]);
+
+  const panel = [
+    { label: "WhatsApp", title: d.ask, note: "Respuesta automática en español o inglés" },
+    { label: "Clientes", title: `${d.client} · ${d.job}`, note: "Ficha creada con nombre, teléfono y pedido" },
+    { label: "Cotización", title: `${d.job}: ${d.price}`, note: "Enviada con enlace para aprobar" },
+    { label: "Agenda", title: d.visit, note: "Recordatorio enviado al cliente y a tu equipo" },
+    { label: "Cobro", title: `${d.price} recibido`, note: "Pago en línea registrado en su ficha" },
+  ][step];
+
+  return (
+    <section id="demos" className="bg-ink py-24 lg:py-32">
+      <div className="container-px mx-auto w-full max-w-content">
+        <p className="text-xs font-bold uppercase tracking-[0.34em] text-gold">Sistemas para tu negocio</p>
+        <h2 className="mt-5 max-w-4xl text-display-lg font-black text-paper">Del primer mensaje al trabajo cobrado.</h2>
+        <p className="mt-6 max-w-2xl text-lg leading-8 text-bone">
+          Tu web, tu WhatsApp y tus clientes en un solo sistema, construido alrededor de tu forma de trabajar.
+          Sigue a un cliente de principio a fin.
+        </p>
+
+        <div className="mt-10 flex flex-wrap gap-3" role="group" aria-label="Elige tu tipo de negocio">
+          {industries.map((x, i) => (
+            <button
+              key={x.name}
+              type="button"
+              aria-pressed={i === ind}
+              onClick={() => { setInd(i); setStep(0); }}
+              className={`min-h-11 border px-5 text-sm font-bold transition ${i === ind ? "border-gold bg-gold text-black" : "border-line text-paper hover:border-gold"}`}
+            >
+              {x.name}
+            </button>
+          ))}
+        </div>
+
+        <div
+          className="mt-8 grid border border-line lg:grid-cols-[260px_1fr]"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocus={() => setPaused(true)}
+          onBlur={() => setPaused(false)}
+        >
+          <ol className="border-b border-line lg:border-b-0 lg:border-r">
+            {steps.map((s, i) => (
+              <li key={s}>
+                <button
+                  type="button"
+                  aria-current={i === step ? "step" : undefined}
+                  onClick={() => setStep(i)}
+                  className={`flex min-h-14 w-full items-center gap-4 px-5 text-left font-bold transition ${i === step ? "bg-paper text-ink" : "text-bone hover:text-paper"}`}
+                >
+                  <span className="font-serif text-xl">{i + 1}</span>
+                  {s}
+                </button>
+              </li>
+            ))}
+          </ol>
+          <div className="flex min-h-[320px] min-w-0 items-center justify-center bg-radial-fade p-6 sm:p-12">
+            <motion.div
+              key={`${ind}-${step}`}
+              initial={reduce ? false : { opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className="w-full max-w-xl rounded-2xl bg-paper p-6 text-ink shadow-2xl sm:p-8"
+            >
+              <p className="text-xs font-black uppercase tracking-[0.24em] opacity-60">{panel.label}</p>
+              <p className="mt-4 text-2xl font-black leading-tight sm:text-3xl">{panel.title}</p>
+              <p className="mt-4 border-t border-black/10 pt-4 text-sm font-semibold opacity-70">{panel.note}</p>
+            </motion.div>
+          </div>
+        </div>
+        <p className="mt-3 text-xs text-bone">Ejemplo ilustrativo: nombres, precios y horarios no son de clientes reales.</p>
+
+        <h3 className="mt-24 max-w-3xl text-3xl font-black leading-tight text-paper sm:text-4xl">Empieza por lo que más te duele. Suma el resto cuando lo necesites.</h3>
+        <ul className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          {solutions.map((s) => (
+            <li key={s.title}>
+              <a
+                href={WA + encodeURIComponent(`Hola, quiero ver la solución: ${s.title}`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block h-full bg-paper p-5 text-ink transition hover:-translate-y-1"
+              >
+                <span aria-hidden className="block border border-black/10 bg-white p-4">
+                  <span className="mb-3 block h-1.5 w-16 bg-gold transition-all duration-500 group-hover:w-full" />
+                  {s.rows.map(([a, b]) => (
+                    <span key={a} className="flex items-center justify-between gap-3 border-t border-black/5 py-2 text-sm">
+                      <span className="font-semibold">{a}</span>
+                      <span className="text-xs font-bold opacity-60">{b}</span>
+                    </span>
+                  ))}
+                </span>
+                <span className="mt-5 block text-xl font-black">{s.title}</span>
+                <span className="mt-1 block text-sm opacity-70">{s.line}</span>
+                <span className="mt-4 block text-sm font-bold underline">Quiero verlo para mi negocio</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-16 border-y border-line py-8">
+          <p className="text-sm font-bold text-paper">Lo conectamos con las herramientas que ya usas</p>
+          <ul className="mt-4 flex flex-wrap gap-x-10 gap-y-3 text-lg font-bold text-bone">
+            {connects.map((c) => <li key={c}>{c}</li>)}
+          </ul>
+        </div>
+
+        <div className="mt-16 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div className="max-w-3xl">
+            <p className="text-2xl font-bold leading-9 text-paper">
+              Piloto de atención por WhatsApp: <span className="text-gold">$299 por 30 días</span>, sin permanencia.
+            </p>
+            <p className="mt-4 leading-7 text-bone">
+              Acordamos por escrito qué mensajes se contestan y qué queda registrado. Si no se cumple en esos 30 días,
+              te devolvemos los $299. Si continúas, se descuentan de tu instalación. No prometemos ventas.
+              El sistema completo se cotiza según lo que necesites.
+            </p>
+          </div>
+          <a
+            href={WA + "MARCA"}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-14 items-center justify-center bg-gold px-10 py-4 font-bold text-black transition hover:scale-105"
+          >
+            Quiero ver mi sistema
+          </a>
+        </div>
+
+        <nav aria-label="Ejemplos de páginas web" className="mt-14 text-sm text-bone">
+          <span className="font-bold text-paper">Ejemplos de páginas web por oficio: </span>
+          {demos.map((x) => (
+            <Link key={x.slug} href={`/demos/${x.slug}`} className="ml-4 inline-flex min-h-11 items-center underline hover:text-gold">
+              {x.trade}
+            </Link>
+          ))}
+        </nav>
+      </div>
+    </section>
+  );
+}

@@ -160,7 +160,7 @@ export default function RGEHero() {
                 href="#demos"
                 className="inline-flex min-h-14 items-center justify-center rounded-full border border-paper/40 px-10 py-4 text-base font-semibold text-paper transition duration-300 hover:border-gold hover:text-gold"
               >
-                Ver demos animadas ↓
+                Ver cómo funciona ↓
               </a>
             </motion.div>
             <motion.p
