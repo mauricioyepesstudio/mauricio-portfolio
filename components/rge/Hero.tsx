@@ -75,26 +75,26 @@ export default function RGEHero() {
         style={{ x: backX, y: backY }}
         className="pointer-events-none absolute -right-48 -top-32 h-[760px] w-[760px] rounded-full bg-gold/20 blur-[170px]"
       />
-      <motion.svg
+      {/* Ondas de borde a borde, con desvanecido: nunca terminan en un corte */}
+      <svg
         aria-hidden
-        style={{ x: backX, y: backY }}
-        className="pointer-events-none absolute -bottom-40 -left-40 w-[900px] opacity-50"
-        viewBox="0 0 900 420"
+        className="pointer-events-none absolute inset-x-0 bottom-14 h-[190px] w-full opacity-40 [mask-image:linear-gradient(to_bottom,transparent,black_35%,black_70%,transparent)]"
+        viewBox="0 0 1440 420"
+        preserveAspectRatio="none"
         fill="none"
       >
         {[0, 1, 2, 3].map((i) => (
           <motion.path
             key={i}
-            d={`M-40 ${300 - i * 52} C 180 ${210 - i * 52}, 330 ${390 - i * 52}, 540 ${300 - i * 52} S 840 ${215 - i * 52}, 960 ${295 - i * 52}`}
+            d={`M-40 ${300 - i * 52} C 260 ${210 - i * 52}, 500 ${390 - i * 52}, 760 ${300 - i * 52} S 1240 ${215 - i * 52}, 1480 ${295 - i * 52}`}
             stroke={i === 3 ? "#b08d57" : "#3a352c"}
-            strokeWidth={i === 3 ? 2.5 : 26}
-            strokeLinecap="round"
-            initial={{ pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 1 }}
-            transition={{ duration: 2.2, delay: 0.3 + i * 0.22, ease: EASE }}
+            strokeWidth={i === 3 ? 2 : 24}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.6, delay: 0.3 + i * 0.22, ease: EASE }}
           />
         ))}
-      </motion.svg>
+      </svg>
 
       <div className="container-px relative z-10 mx-auto flex min-h-svh w-full max-w-[1600px] flex-col justify-center pb-20 pt-28 lg:pt-32">
         <motion.div custom={0} variants={rise} initial="hidden" animate="show">
@@ -182,7 +182,7 @@ export default function RGEHero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.2, delay: 0.55, ease: EASE }}
               style={{ x: frontX, y: frontY, rotateX: tiltX, rotateY: tiltY, transformStyle: "preserve-3d" }}
-              className="relative mx-auto h-[560px] w-full max-w-[440px] sm:h-[620px]"
+              className="relative mx-auto flex w-full max-w-[440px] flex-col gap-4 pb-14"
             >
               {layers.map((l, i) => {
                 const isActive = active === i;
@@ -190,9 +190,9 @@ export default function RGEHero() {
                   <motion.article
                     key={l.label}
                     animate={{
-                      y: i * 152 - (isActive ? 26 : 0),
+                      y: isActive ? -6 : 0,
                       scale: isActive ? 1.04 : 0.97,
-                      rotate: (i - 1) * 2.2,
+                      rotate: (i - 1) * 1.2,
                       opacity: 1,
                     }}
                     transition={{ type: "spring", stiffness: 90, damping: 17, mass: 0.9 }}
@@ -200,9 +200,8 @@ export default function RGEHero() {
                       zIndex: isActive ? 30 : 10 + i,
                       background: l.tone,
                       color: l.text,
-                      transform: `translateZ(${i * 34}px)`,
-                    }}
-                    className="absolute left-0 right-0 top-0 rounded-[2rem] p-7 shadow-[0_50px_110px_rgba(0,0,0,0.55)]"
+                      }}
+                    className="relative rounded-[2rem] p-7 shadow-[0_50px_110px_rgba(0,0,0,0.55)]"
                   >
                     <p className="text-[11px] font-black uppercase tracking-[0.3em] opacity-60">
                       {i + 1} · {tr(l.label)}
