@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTr } from "@/components/i18n/Lang";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -12,6 +13,7 @@ import { Loader2, CheckCircle2 } from "lucide-react";
 type FormData = z.infer<typeof schema>;
 
 export default function ContactForm() {
+  const tr = useTr();
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">(
     "idle"
   );
@@ -72,10 +74,10 @@ export default function ContactForm() {
       >
         <CheckCircle2 className="mx-auto text-gold" size={40} />
         <h3 ref={successHeadingRef} tabIndex={-1} className="font-serif italic text-2xl text-paper mt-4">
-          Message sent.
+          {tr("Message sent.")}
         </h3>
         <p className="text-bone mt-2">
-          Thank you for reaching out. I&apos;ll respond within one business day.
+          {tr("Thank you for reaching out. I'll respond within one business day.")}
         </p>
       </motion.div>
     );
@@ -86,7 +88,7 @@ export default function ContactForm() {
       <div className="grid sm:grid-cols-2 gap-8">
         <div>
           <label htmlFor="name" className="text-sm text-bone">
-            Name
+            {tr("Name")}
           </label>
           <input
             id="name"
@@ -98,13 +100,13 @@ export default function ContactForm() {
           />
           {errors.name && (
             <p id="name-error" className="text-xs text-red-400 mt-2">
-              {errors.name.message}
+              {tr(errors.name.message ?? "")}
             </p>
           )}
         </div>
         <div>
           <label htmlFor="email" className="text-sm text-bone">
-            Email
+            {tr("Email")}
           </label>
           <input
             id="email"
@@ -116,7 +118,7 @@ export default function ContactForm() {
           />
           {errors.email && (
             <p id="email-error" className="text-xs text-red-400 mt-2">
-              {errors.email.message}
+              {tr(errors.email.message ?? "")}
             </p>
           )}
         </div>
@@ -125,7 +127,7 @@ export default function ContactForm() {
       <div className="grid sm:grid-cols-2 gap-8">
         <div>
           <label htmlFor="company" className="text-sm text-bone">
-            Company (optional)
+            {tr("Company (optional)")}
           </label>
           <input
             id="company"
@@ -136,15 +138,15 @@ export default function ContactForm() {
         </div>
         <div>
           <label htmlFor="budget" className="text-sm text-bone">
-            Estimated Budget (optional)
+            {tr("Estimated Budget (optional)")}
           </label>
           <select
             id="budget"
             {...register("budget")}
             className="w-full bg-ink border-b border-line focus:border-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold py-3 text-paper mt-2 transition-colors"
           >
-            <option value="">Select a range</option>
-            <option value="<5k">Under $5,000</option>
+            <option value="">{tr("Select a range")}</option>
+            <option value="<5k">{tr("Under $5,000")}</option>
             <option value="5k-15k">$5,000 – $15,000</option>
             <option value="15k-50k">$15,000 – $50,000</option>
             <option value="50k+">$50,000+</option>
@@ -154,23 +156,23 @@ export default function ContactForm() {
 
       <div>
         <label htmlFor="topic" className="text-sm text-bone">
-          What do you need? (optional)
+          {tr("What do you need? (optional)")}
         </label>
         <select
           id="topic"
           {...register("topic")}
           className="w-full bg-ink border-b border-line focus:border-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold py-3 text-paper mt-2 transition-colors"
         >
-          <option value="">Select a topic</option>
+          <option value="">{tr("Select a topic")}</option>
           {contactTopics.map((topic) => (
-            <option key={topic.id} value={topic.id}>{topic.label}</option>
+            <option key={topic.id} value={topic.id}>{tr(topic.label)}</option>
           ))}
         </select>
       </div>
 
       <div>
         <label htmlFor="message" className="text-sm text-bone">
-          Project Details
+          {tr("Project Details")}
         </label>
         <textarea
           id="message"
@@ -182,7 +184,7 @@ export default function ContactForm() {
         />
         {errors.message && (
           <p id="message-error" className="text-xs text-red-400 mt-2">
-            {errors.message.message}
+            {tr(errors.message.message ?? "")}
           </p>
         )}
       </div>
@@ -196,8 +198,8 @@ export default function ContactForm() {
             exit={{ opacity: 0 }}
             className="text-sm text-red-400"
           >
-            Something went wrong. Please email
-            <a href="mailto:rgentertainmentmanagement@gmail.com" className="underline">rgentertainmentmanagement@gmail.com</a> directly.
+            {tr("Something went wrong. Please email")}{" "}
+            <a href="mailto:rgentertainmentmanagement@gmail.com" className="underline">rgentertainmentmanagement@gmail.com</a> {tr("directly.")}
           </motion.p>
         )}
       </AnimatePresence>
@@ -208,7 +210,7 @@ export default function ContactForm() {
         className="inline-flex items-center gap-2 justify-center bg-paper text-ink px-8 py-4 rounded-full text-sm font-medium tracking-wide hover:bg-gold transition-colors duration-300 disabled:opacity-60"
       >
         {status === "loading" && <Loader2 className="animate-spin" size={16} />}
-        {status === "loading" ? "Sending..." : "Send Message"}
+        {status === "loading" ? tr("Sending...") : tr("Send Message")}
       </button>
     </form>
   );

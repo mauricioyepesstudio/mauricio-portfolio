@@ -1,5 +1,6 @@
 "use client";
 
+import { useTr } from "@/components/i18n/Lang";
 import { useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 
@@ -77,6 +78,7 @@ const inputClass =
 const labelClass = "block text-xs uppercase tracking-[0.2em] text-gold";
 
 export default function SystemBrief() {
+  const tr = useTr();
   const [step, setStep] = useState(1);
   const [goalId, setGoalId] = useState<string>(goals[0].id);
   const [selected, setSelected] = useState<string[]>([...goals[0].recommends]);
@@ -100,45 +102,43 @@ export default function SystemBrief() {
 
   const selectedTitles = needs
     .filter((n) => selected.includes(n.id))
-    .map((n) => n.title);
+    .map((n) => tr(n.title));
 
   const message = useMemo(() => {
     const lines = [
-      "Hola Real Group, quiero cotizar el sistema para mi negocio.",
-      name.trim() ? `Nombre: ${name.trim()}` : null,
-      business.trim() ? `Negocio: ${business.trim()}` : null,
-      `Tipo de negocio: ${businessType}`,
-      `Objetivo: ${goal.title}`,
-      `Necesito: ${selectedTitles.length ? selectedTitles.join(", ") : "quiero que me asesoren"}`,
-      weekly ? "Me interesa la opción de pagos semanales." : null,
+      tr("Hola Real Group, quiero cotizar el sistema para mi negocio."),
+      name.trim() ? `${tr("Nombre")}: ${name.trim()}` : null,
+      business.trim() ? `${tr("Negocio")}: ${business.trim()}` : null,
+      `${tr("Tipo de negocio")}: ${tr(businessType)}`,
+      `${tr("Objetivo")}: ${tr(goal.title)}`,
+      `${tr("Necesito")}: ${selectedTitles.length ? selectedTitles.join(", ") : tr("quiero que me asesoren")}`,
+      weekly ? tr("Me interesa la opción de pagos semanales.") : null,
     ].filter(Boolean);
     return lines.join("\n");
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [name, business, businessType, goal, selected, weekly]);
+  }, [name, business, businessType, goal, selected, weekly, tr]);
 
   const href = `https://wa.me/17866041733?text=${encodeURIComponent(message)}`;
 
-  const stepLabel = ["Tu objetivo", "Qué necesitas", "Tus datos"][step - 1];
+  const stepLabel = tr(["Tu objetivo", "Qué necesitas", "Tus datos"][step - 1]);
 
   return (
     <section id="brief" className="scroll-mt-28 border-t border-line py-16 md:py-24">
       <div className="container-px mx-auto max-w-content">
-        <p className="eyebrow mb-4">Brief · 1 minuto</p>
+        <p className="eyebrow mb-4">{tr("Brief · 1 minuto")}</p>
         <h2 className="max-w-3xl font-sans text-[clamp(2.2rem,6vw,3.6rem)] font-semibold leading-[0.98] tracking-[-0.03em] text-paper">
-          Dinos qué quieres lograr.{" "}
-          <span className="font-serif italic text-gold">Te cotizamos el sistema.</span>
+          {tr("Dinos qué quieres lograr.")}{" "}
+          <span className="font-serif italic text-gold">{tr("Te cotizamos el sistema.")}</span>
         </h2>
         <p className="mt-5 max-w-2xl text-base leading-7 text-bone">
-          Tres pasos, sin vueltas. Al final tu brief se arma solo y se envía
-          por tu WhatsApp. Plan 360 por cotización, con opción de pagos
-          semanales.
+          {tr("Tres pasos, sin vueltas. Al final tu brief se arma solo y se envía por tu WhatsApp. Plan 360 por cotización, con opción de pagos semanales.")}
         </p>
 
         {/* Progreso */}
-        <div className="mt-10" aria-label={`Paso ${step} de 3: ${stepLabel}`}>
+        <div className="mt-10" aria-label={`${tr("Paso")} ${step}/3: ${stepLabel}`}>
           <div className="flex items-center justify-between text-xs uppercase tracking-[0.2em]">
             <span className="text-gold">
-              Paso {step} de 3 · {stepLabel}
+              {tr("Paso")} {step}/3 · {stepLabel}
             </span>
             <span className="text-bone">{Math.round((step / 3) * 100)}%</span>
           </div>
@@ -153,7 +153,7 @@ export default function SystemBrief() {
         {step === 1 && (
           <fieldset className="mt-8">
             <legend className="text-xl font-semibold text-paper">
-              ¿Qué quieres lograr primero?
+              {tr("¿Qué quieres lograr primero?")}
             </legend>
             <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {goals.map((g) => {
@@ -172,11 +172,11 @@ export default function SystemBrief() {
                   >
                     <span className="flex items-start justify-between gap-3">
                       <span className="text-base font-semibold leading-6 text-paper">
-                        {g.title}
+                        {tr(g.title)}
                       </span>
                       {active && <Check size={18} className="shrink-0 text-gold" aria-hidden="true" />}
                     </span>
-                    <span className="mt-2 block text-sm leading-6 text-bone">{g.detail}</span>
+                    <span className="mt-2 block text-sm leading-6 text-bone">{tr(g.detail)}</span>
                   </button>
                 );
               })}
@@ -187,9 +187,9 @@ export default function SystemBrief() {
         {step === 2 && (
           <fieldset className="mt-8">
             <legend className="text-xl font-semibold text-paper">
-              Para “{goal.title.toLowerCase()}”, esto es lo que recomendamos.
+              {tr("Para")} “{tr(goal.title).toLowerCase()}”, {tr("esto es lo que recomendamos.")}
               <span className="mt-1 block text-sm font-normal leading-6 text-bone">
-                Ya viene marcado. Quita o agrega lo que quieras.
+                {tr("Ya viene marcado. Quita o agrega lo que quieras.")}
               </span>
             </legend>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -210,14 +210,14 @@ export default function SystemBrief() {
                   >
                     <span className="flex items-start justify-between gap-3">
                       <span className="text-base font-semibold leading-6 text-paper">
-                        {need.title}
+                        {tr(need.title)}
                       </span>
                       {active && <Check size={18} className="shrink-0 text-gold" aria-hidden="true" />}
                     </span>
-                    <span className="mt-2 block text-sm leading-6 text-bone">{need.detail}</span>
+                    <span className="mt-2 block text-sm leading-6 text-bone">{tr(need.detail)}</span>
                     {recommended && (
                       <span className="mt-3 inline-block text-[11px] font-medium uppercase tracking-[0.14em] text-gold">
-                        Recomendado para tu objetivo
+                        {tr("Recomendado para tu objetivo")}
                       </span>
                     )}
                   </button>
@@ -226,7 +226,7 @@ export default function SystemBrief() {
             </div>
             {selected.length === 0 && (
               <p className="mt-4 text-sm leading-6 text-bone">
-                Sin problema: en el brief pedimos que te asesoremos.
+                {tr("Sin problema: en el brief pedimos que te asesoremos.")}
               </p>
             )}
           </fieldset>
@@ -234,37 +234,37 @@ export default function SystemBrief() {
 
         {step === 3 && (
           <div className="mt-8">
-            <h3 className="text-xl font-semibold text-paper">¿Quién eres?</h3>
+            <h3 className="text-xl font-semibold text-paper">{tr("¿Quién eres?")}</h3>
             <div className="mt-5 grid gap-6 md:grid-cols-2">
               <div>
                 <label htmlFor="brief-name" className={labelClass}>
-                  Tu nombre
+                  {tr("Tu nombre")}
                 </label>
                 <input
                   id="brief-name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Nombre"
+                  placeholder={tr("Nombre")}
                   autoComplete="name"
                   className={`mt-3 ${inputClass}`}
                 />
               </div>
               <div>
                 <label htmlFor="brief-business" className={labelClass}>
-                  Tu negocio
+                  {tr("Tu negocio")}
                 </label>
                 <input
                   id="brief-business"
                   value={business}
                   onChange={(e) => setBusiness(e.target.value)}
-                  placeholder="Nombre del negocio"
+                  placeholder={tr("Nombre del negocio")}
                   autoComplete="organization"
                   className={`mt-3 ${inputClass}`}
                 />
               </div>
               <div>
                 <label htmlFor="brief-type" className={labelClass}>
-                  Tipo de negocio
+                  {tr("Tipo de negocio")}
                 </label>
                 <select
                   id="brief-type"
@@ -272,9 +272,9 @@ export default function SystemBrief() {
                   onChange={(e) => setBusinessType(e.target.value)}
                   className={`mt-3 ${inputClass}`}
                 >
-                  {businessTypes.map((t) => (
-                    <option key={t} value={t} className="bg-black">
-                      {t}
+                  {businessTypes.map((b) => (
+                    <option key={b} value={b} className="bg-black">
+                      {tr(b)}
                     </option>
                   ))}
                 </select>
@@ -287,13 +287,13 @@ export default function SystemBrief() {
                   className="h-5 w-5 shrink-0 accent-[#b08d57]"
                 />
                 <span className="text-sm leading-6">
-                  Me interesa la opción de pagos semanales
+                  {tr("Me interesa la opción de pagos semanales")}
                 </span>
               </label>
             </div>
 
             <div className="mt-8">
-              <p className={labelClass}>Esto es lo que vas a enviar</p>
+              <p className={labelClass}>{tr("Esto es lo que vas a enviar")}</p>
               <pre className="mt-3 whitespace-pre-wrap rounded-2xl border border-white/10 bg-black/40 p-4 font-sans text-sm leading-6 text-bone">
                 {message}
               </pre>
@@ -309,7 +309,7 @@ export default function SystemBrief() {
               onClick={() => setStep(step - 1)}
               className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-6 py-3 text-sm font-medium text-paper transition hover:border-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
             >
-              <ArrowLeft size={16} aria-hidden="true" /> Atrás
+              <ArrowLeft size={16} aria-hidden="true" /> {tr("Atrás")}
             </button>
           )}
           {step < 3 ? (
@@ -318,7 +318,7 @@ export default function SystemBrief() {
               onClick={() => setStep(step + 1)}
               className="inline-flex min-h-11 items-center gap-2 rounded-full bg-paper px-8 py-4 text-sm font-medium text-black transition hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
             >
-              {step === 1 ? "Ver qué necesito" : "Casi listo"} <ArrowRight size={16} aria-hidden="true" />
+              {tr(step === 1 ? "Ver qué necesito" : "Casi listo")} <ArrowRight size={16} aria-hidden="true" />
             </button>
           ) : (
             <a
@@ -327,11 +327,11 @@ export default function SystemBrief() {
               rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center justify-center rounded-full bg-paper px-8 py-4 text-sm font-medium text-black transition hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
             >
-              Enviar brief por WhatsApp
+              {tr("Enviar brief por WhatsApp")}
             </a>
           )}
           <span className="text-sm text-bone">
-            Sin compromiso. Te respondemos con cotización cerrada.
+            {tr("Sin compromiso. Te respondemos con cotización cerrada.")}
           </span>
         </div>
       </div>

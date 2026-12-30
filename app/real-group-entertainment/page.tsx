@@ -1,3 +1,4 @@
+import { T } from "@/components/i18n/Lang";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
@@ -47,20 +48,18 @@ export default function RealGroupEntertainmentPage() {
               height={61}
               className="h-14 w-auto"
             />
-            <p className="eyebrow">Real Group Entertainment — Venture Studio</p>
+            <p className="eyebrow"><T k="Real Group Entertainment — Venture Studio" /></p>
           </div>
 
           <h1 className="font-sans text-[clamp(2.7rem,10vw,4.75rem)] font-semibold leading-[0.94] tracking-[-0.04em] text-paper max-w-4xl">
-            Real businesses.
+            <T k="Real businesses." />
             <br />
-            Not just brand decks
+            <T k="Not just brand decks" />
             <span className="font-serif italic text-gold">.</span>
           </h1>
 
           <p className="mt-6 max-w-2xl text-base leading-7 text-bone sm:mt-8 sm:text-xl sm:leading-9">
-            Real Group Entertainment is the studio behind two ventures —
-            EvoluSA and BELONG. One creative and operational system, two real
-            products, each with its own creative and growth channel.
+            <T k="Real Group Entertainment is the studio behind two ventures — EvoluSA and BELONG. One creative and operational system, two real products, each with its own creative and growth channel." />
           </p>
         </Reveal>
 
@@ -76,15 +75,15 @@ export default function RealGroupEntertainmentPage() {
                   className="aspect-[8/5] w-full object-cover object-top"
                 />
                 <div className="px-6 py-5">
-                  <p className="text-xs uppercase tracking-[0.2em] text-gold">{v.status}</p>
+                  <p className="text-xs uppercase tracking-[0.2em] text-gold"><T k={v.status} /></p>
                   <h3 className="mt-2 text-lg font-semibold text-paper">{v.name}</h3>
-                  <p className="mt-2 text-sm leading-6 text-bone">{v.tagline}</p>
+                  <p className="mt-2 text-sm leading-6 text-bone"><T k={v.tagline} /></p>
                   <div className="mt-4 flex flex-wrap gap-3">
                     <Link
                       href={v.href}
                       className="text-xs uppercase tracking-[0.2em] text-paper underline underline-offset-4 hover:text-gold"
                     >
-                      Case study
+                      <T k="Case study" />
                     </Link>
                     {v.external && (
                       <a
@@ -93,7 +92,7 @@ export default function RealGroupEntertainmentPage() {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-xs uppercase tracking-[0.2em] text-bone hover:text-gold"
                       >
-                        Visit live <ArrowUpRight size={12} />
+                        <T k="Visit live" /> <ArrowUpRight size={12} />
                       </a>
                     )}
                   </div>
@@ -106,7 +105,7 @@ export default function RealGroupEntertainmentPage() {
         <Reveal delay={0.15}>
           <div className="mt-20 border-t border-line pt-10">
             <p className="text-xs uppercase tracking-[0.35em] text-bone mb-8">
-              Building in Public
+              <T k="Building in Public" />
             </p>
             {/* The RGE LinkedIn post is hidden: it names a client that has not given permission. */}
             <div className="grid gap-6 sm:grid-cols-2">
@@ -121,7 +120,7 @@ export default function RealGroupEntertainmentPage() {
               </div>
             </div>
             <p className="mt-4 text-sm text-bone">
-              Real posts, published live on LinkedIn — not mockups.
+              <T k="Real posts, published live on LinkedIn — not mockups." />
             </p>
           </div>
         </Reveal>
@@ -132,7 +131,7 @@ export default function RealGroupEntertainmentPage() {
               href="/contact"
               className="inline-flex min-h-11 items-center justify-center rounded-full border border-line px-8 py-4 text-paper transition-colors hover:bg-paper hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
             >
-              Discuss a Project
+              <T k="Discuss a Project" />
             </Link>
           </div>
         </Reveal>

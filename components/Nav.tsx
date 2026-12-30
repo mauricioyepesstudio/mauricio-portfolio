@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { LanguageSwitch, useTr } from "@/components/i18n/Lang";
 import BrandWordmark from "@/components/BrandWordmark";
 
 const links = [
@@ -17,6 +18,7 @@ const links = [
 ];
 
 export default function Nav() {
+  const tr = useTr();
   const pathname = usePathname();
 
   const [open, setOpen] = useState(false);
@@ -124,7 +126,7 @@ export default function Nav() {
                       active ? "text-paper" : "text-bone hover:text-paper"
                     }`}
                   >
-                    {link.label}
+                    {tr(link.label)}
 
                     {active && (
                       <motion.div
@@ -142,8 +144,10 @@ export default function Nav() {
             href="/contact"
             className="hidden rounded-full border border-white/10 px-6 py-3 text-xs uppercase tracking-[0.28em] text-paper transition-all duration-300 hover:scale-105 hover:bg-paper hover:text-black md:inline-flex"
           >
-            Let&apos;s Talk
+            {tr("Let's Talk")}
           </Link>
+
+          <LanguageSwitch className="ml-auto md:ml-0" />
 
           <button
             ref={toggleRef}
@@ -191,7 +195,7 @@ export default function Nav() {
                             : "text-paper"
                         }`}
                       >
-                        {link.label}
+                        {tr(link.label)}
                       </Link>
                     </li>
                   ))}

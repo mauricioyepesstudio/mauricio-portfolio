@@ -1,5 +1,6 @@
 "use client";
 
+import { useTr } from "@/components/i18n/Lang";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import {
@@ -41,6 +42,7 @@ const marquee = [
 ];
 
 export default function RGEHero() {
+  const tr = useTr();
   const [active, setActive] = useState(0);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -105,7 +107,7 @@ export default function RGEHero() {
             className="h-auto w-[250px] sm:w-[340px] lg:w-[400px]"
           />
           <p className="mt-4 text-xs font-semibold uppercase tracking-[0.34em] text-gold">
-            Agencia 360 · Miami
+            {tr("Agencia 360 · Miami")}
           </p>
         </motion.div>
 
@@ -118,9 +120,9 @@ export default function RGEHero() {
               animate="show"
               className="text-[clamp(3.4rem,9.5vw,9rem)] font-black leading-[0.9] tracking-tight text-paper"
             >
-              Tu negocio
+              {tr("Tu negocio")}
               <br />
-              <span className="text-gold">agenda solo.</span>
+              <span className="text-gold">{tr("agenda solo.")}</span>
             </motion.h1>
             <motion.p
               custom={2}
@@ -129,8 +131,7 @@ export default function RGEHero() {
               animate="show"
               className="mt-8 max-w-2xl text-xl font-medium leading-9 text-paper sm:text-2xl sm:leading-10"
             >
-              Página web animada + Google + WhatsApp que contesta y agenda
-              clientes por ti, en español e inglés, a toda hora.
+              {tr("Página web animada + Google + WhatsApp que contesta y agenda clientes por ti, en español e inglés, a toda hora.")}
             </motion.p>
             <motion.p
               custom={3}
@@ -139,7 +140,7 @@ export default function RGEHero() {
               animate="show"
               className="mt-6 text-lg font-semibold text-gold"
             >
-              Piloto Atención que no duerme: $299 / 30 días, sin permanencia.
+              {tr("Piloto Atención que no duerme: $299 / 30 días, sin permanencia.")}
             </motion.p>
             <motion.div
               custom={4}
@@ -154,13 +155,13 @@ export default function RGEHero() {
                 rel="noopener noreferrer"
                 className="inline-flex min-h-14 items-center justify-center rounded-full bg-gold px-10 py-4 text-base font-bold text-black transition duration-300 hover:scale-[1.04]"
               >
-                Escribe MARCA por WhatsApp
+                {tr("Escribe MARCA por WhatsApp")}
               </a>
               <a
                 href="#demos"
                 className="inline-flex min-h-14 items-center justify-center rounded-full border border-paper/40 px-10 py-4 text-base font-semibold text-paper transition duration-300 hover:border-gold hover:text-gold"
               >
-                Ver cómo funciona ↓
+                {tr("Ver cómo funciona ↓")}
               </a>
             </motion.div>
             <motion.p
@@ -170,7 +171,7 @@ export default function RGEHero() {
               animate="show"
               className="mt-8 text-sm text-bone"
             >
-              No te lo describimos: te lo mostramos hecho antes de que pagues.
+              {tr("No te lo describimos: te lo mostramos hecho antes de que pagues.")}
             </motion.p>
           </div>
 
@@ -204,21 +205,21 @@ export default function RGEHero() {
                     className="absolute left-0 right-0 top-0 rounded-[2rem] p-7 shadow-[0_50px_110px_rgba(0,0,0,0.55)]"
                   >
                     <p className="text-[11px] font-black uppercase tracking-[0.3em] opacity-60">
-                      {i + 1} · {l.label}
+                      {i + 1} · {tr(l.label)}
                     </p>
                     <p className="mt-3 text-[clamp(1.55rem,3vw,2.15rem)] font-black leading-[1.02] tracking-tight">
-                      {l.detail}
+                      {tr(l.detail)}
                     </p>
                     {i === 0 && (
                       <span className="mt-5 inline-block rounded-full bg-black px-5 py-2.5 text-sm font-bold text-paper">
-                        Reservar por WhatsApp
+                        {tr("Reservar por WhatsApp")}
                       </span>
                     )}
                     {i === 1 && (
-                      <p className="mt-4 text-base font-bold">★★★★★ <span className="opacity-60">cuando buscan lo que vendes</span></p>
+                      <p className="mt-4 text-base font-bold">★★★★★ <span className="opacity-60">{tr("cuando buscan lo que vendes")}</span></p>
                     )}
                     {i === 2 && (
-                      <p className="mt-4 text-base font-bold">Contesta, agenda y confirma. ES/EN, 24/7.</p>
+                      <p className="mt-4 text-base font-bold">{tr("Contesta, agenda y confirma. ES/EN, 24/7.")}</p>
                     )}
                   </motion.article>
                 );
@@ -229,7 +230,7 @@ export default function RGEHero() {
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
                 className="absolute -bottom-4 right-2 z-40 rounded-full bg-paper px-6 py-3 text-sm font-black text-black shadow-2xl"
               >
-                Piloto $299 · 30 días
+                {tr("Piloto $299 · 30 días")}
               </motion.div>
             </motion.div>
           </div>
@@ -245,7 +246,7 @@ export default function RGEHero() {
         >
           {[...marquee, ...marquee].map((m, i) => (
             <span key={i} className="text-sm font-bold uppercase tracking-[0.24em] text-bone">
-              {m} <span className="ml-10 text-gold">✦</span>
+              {tr(m)} <span className="ml-10 text-gold">✦</span>
             </span>
           ))}
         </motion.div>

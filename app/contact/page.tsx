@@ -1,3 +1,4 @@
+import { T } from "@/components/i18n/Lang";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import {
@@ -63,22 +64,20 @@ export default function ContactPage() {
           <Reveal className="order-1 lg:order-1 lg:col-span-5 lg:row-start-1">
 
             <p className="eyebrow mb-4">
-              Contact
+              <T k="Contact" />
             </p>
 
             <h1 className="font-sans font-semibold text-display-lg text-paper leading-[0.92]">
-              Let's build
+              <T k="Let's build" />
               <br />
-              something
+              <T k="something" />
               <span className="font-serif italic text-gold">
-                {" "}exceptional.
+                {" "}<T k="exceptional." />
               </span>
             </h1>
 
             <p className="mt-8 max-w-md text-xl leading-9 text-bone">
-              Whether you&apos;re looking for a Creative Director,
-              Marketing Specialist or Multidisciplinary Designer, I&apos;d love to
-              hear about your next project or opportunity.
+              <T k="contact.intro" />
             </p>
 
           </Reveal>
@@ -93,7 +92,7 @@ export default function ContactPage() {
             <div className="rounded-[36px] border border-line bg-[#101010] p-8 md:p-12">
 
               <p className="eyebrow mb-6">
-                Services
+                <T k="Services" />
               </p>
 
               <div className="mb-12 flex flex-wrap gap-3">
@@ -104,7 +103,7 @@ export default function ContactPage() {
                     key={service}
                     className="rounded-full border border-line px-5 py-2 text-sm text-paper"
                   >
-                    {service}
+                    <T k={service} />
                   </span>
 
                 ))}
@@ -198,13 +197,13 @@ export default function ContactPage() {
                 />
 
                 <span className="text-paper">
-                  Available for Full-Time & Freelance
+                  <T k="Available for Full-Time & Freelance" />
                 </span>
 
               </div>
 
               <p className="mt-6 text-bone leading-7">
-                Usually replies within one business day.
+                <T k="Usually replies within one business day." />
               </p>
 
             </div>
