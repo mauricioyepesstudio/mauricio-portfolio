@@ -73,7 +73,7 @@ export default function KitsPage() {
         </Reveal>
 
         <div className="mt-14 max-w-2xl space-y-3 border-t border-line pt-8 text-sm leading-6 text-bone">
-          <p><T k="Pago seguro con tarjeta en Stripe. El cargo aparece en tu estado de cuenta como MAURICIO YEPES." /></p>
+          <p><T k="Pago seguro con tarjeta en Stripe. El cargo aparece en tu estado de cuenta como REAL GROUP." /></p>
           <p><T k="Licencia para tu propio negocio; no se permite revender ni redistribuir las plantillas." /></p>
           <p><T k="Producto digital: no hay reembolsos una vez entregado el PDF. Si un enlace no abre o el archivo llega dañado, lo resolvemos o devolvemos el dinero dentro de 14 días." /></p>
           <p><T k="Soporte:" /> <a className="underline" href="mailto:rgentertainmentmanagement@gmail.com">rgentertainmentmanagement@gmail.com</a></p>

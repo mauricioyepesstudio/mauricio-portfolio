@@ -12,7 +12,7 @@ export const EN: Record<string, string> = {
   "¿Prefieres que lo hagamos nosotros?": "Rather have us do it?",
   "Piloto de atención por WhatsApp: $299 por 30 días, sin permanencia.": "WhatsApp customer care pilot: $299 for 30 days, no lock-in.",
   "Ver el piloto": "See the pilot",
-  "Pago seguro con tarjeta en Stripe. El cargo aparece en tu estado de cuenta como MAURICIO YEPES.": "Secure card payment with Stripe. The charge shows on your statement as MAURICIO YEPES.",
+  "Pago seguro con tarjeta en Stripe. El cargo aparece en tu estado de cuenta como REAL GROUP.": "Secure card payment with Stripe. The charge shows on your statement as REAL GROUP.",
   "Licencia para tu propio negocio; no se permite revender ni redistribuir las plantillas.": "Licensed for your own business; reselling or redistributing the templates is not allowed.",
   "Producto digital: no hay reembolsos una vez entregado el PDF. Si un enlace no abre o el archivo llega dañado, lo resolvemos o devolvemos el dinero dentro de 14 días.": "Digital product: no refunds once the PDF is delivered. If a link doesn't open or the file is damaged, we fix it or refund you within 14 days.",
   "Soporte:": "Support:",
