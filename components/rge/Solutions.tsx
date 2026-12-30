@@ -57,7 +57,7 @@ export default function Solutions() {
   ][step];
 
   return (
-    <section id="demos" className="bg-ink py-24 lg:py-32">
+    <section id="demos" className="overflow-x-clip bg-ink py-24 lg:py-32">
       <div className="container-px mx-auto w-full max-w-content">
         <p className="text-xs font-bold uppercase tracking-[0.34em] text-gold">{tr("Sistemas para tu negocio")}</p>
         <h2 className="mt-5 max-w-4xl text-display-lg font-black text-paper">{tr("Del primer mensaje al trabajo cobrado.")}</h2>
@@ -118,31 +118,55 @@ export default function Solutions() {
         <p className="mt-3 text-xs text-bone">{tr("Ejemplo ilustrativo: nombres, precios y horarios no son de clientes reales.")}</p>
 
         <h3 className="mt-24 max-w-3xl text-3xl font-black leading-tight text-paper sm:text-4xl">{tr("Empieza por lo que más te duele. Suma el resto cuando lo necesites.")}</h3>
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {solutions.map((s) => (
-            <li key={s.title}>
-              <a
-                href={WA + encodeURIComponent(`${tr("Hola, quiero ver la solución:")} ${tr(s.title)}`)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block h-full bg-paper p-5 text-ink transition hover:-translate-y-1"
-              >
-                <span aria-hidden className="block border border-black/10 bg-white p-4">
-                  <span className="mb-3 block h-1.5 w-16 bg-gold transition-all duration-500 group-hover:w-full" />
-                  {s.rows.map(([a, b]) => (
-                    <span key={a} className="flex items-center justify-between gap-3 border-t border-black/5 py-2 text-sm">
-                      <span className="font-semibold">{tr(a)}</span>
-                      <span className="text-xs font-bold opacity-60">{tr(b)}</span>
-                    </span>
-                  ))}
-                </span>
-                <span className="mt-5 block text-xl font-black">{tr(s.title)}</span>
-                <span className="mt-1 block text-sm opacity-70">{tr(s.line)}</span>
-                <span className="mt-4 block text-sm font-bold underline">{tr("Quiero verlo para mi negocio")}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="relative mt-10">
+          {/* luz dorada en movimiento detrás del vidrio */}
+          <div aria-hidden className="pointer-events-none absolute -inset-x-10 -inset-y-16 overflow-hidden [mask-image:radial-gradient(closest-side,black,transparent)]">
+            {[
+              "left-[-10%] top-[8%] h-40 w-[75%] -rotate-12",
+              "right-[-10%] top-[46%] h-52 w-[70%] rotate-12",
+              "left-[20%] bottom-[4%] h-32 w-[60%] -rotate-6",
+            ].map((c, i) => (
+              <motion.span
+                key={c}
+                animate={reduce ? undefined : { x: [0, i % 2 ? -120 : 140, 0], y: [0, i % 2 ? 60 : -50, 0] }}
+                transition={{ duration: 11 + i * 3, repeat: Infinity, ease: "easeInOut" }}
+                className={`absolute rounded-[100%] bg-gradient-to-r from-transparent via-gold to-transparent opacity-90 blur-3xl ${c}`}
+              />
+            ))}
+          </div>
+          <ul className="relative grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            {solutions.map((s) => (
+              <li key={s.title}>
+                <a
+                  href={WA + encodeURIComponent(`${tr("Hola, quiero ver la solución:")} ${tr(s.title)}`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onPointerMove={(e) => {
+                    const r = e.currentTarget.getBoundingClientRect();
+                    e.currentTarget.style.setProperty("--x", `${e.clientX - r.left}px`);
+                    e.currentTarget.style.setProperty("--y", `${e.clientY - r.top}px`);
+                  }}
+                  className="group relative block h-full overflow-hidden rounded-3xl border border-white/15 bg-black/30 p-6 text-paper backdrop-blur-2xl transition duration-300 hover:-translate-y-2 hover:border-gold/70"
+                >
+                  <span aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(260px_at_var(--x,50%)_var(--y,0%),rgba(176,141,87,.28),transparent)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                  <span className="relative block text-2xl font-black">{tr(s.title)}</span>
+                  <span className="relative mt-1 block text-sm text-bone">{tr(s.line)}</span>
+                  <span aria-hidden className="relative mt-5 block">
+                    {s.rows.map(([a, b]) => (
+                      <span key={a} className="flex items-center justify-between gap-3 border-t border-white/10 py-2.5 text-sm">
+                        <span className="font-semibold">{tr(a)}</span>
+                        <span className="rounded-full border border-gold/40 px-3 py-0.5 text-xs font-bold text-gold">{tr(b)}</span>
+                      </span>
+                    ))}
+                  </span>
+                  <span className="relative mt-5 inline-block rounded-full bg-paper px-5 py-2.5 text-sm font-bold text-ink transition group-hover:bg-gold">
+                    {tr("Quiero verlo para mi negocio")}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <div className="mt-16 border-y border-line py-8">
           <p className="text-sm font-bold text-paper">{tr("Lo conectamos con las herramientas que ya usas")}</p>
