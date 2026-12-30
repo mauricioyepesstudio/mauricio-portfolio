@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import { LangProvider } from "@/components/i18n/Lang";
 import PageTransition from "@/components/PageTransition";
 import { SITE_URL } from "@/lib/site";
 
@@ -143,6 +144,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <div className="grain-overlay" aria-hidden="true" />
+        <LangProvider>
         <MotionConfig reducedMotion="user">
           <Nav />
           <PageTransition>
@@ -150,6 +152,7 @@ export default function RootLayout({
           </PageTransition>
           <Footer />
         </MotionConfig>
+        </LangProvider>
         {/* Vercel serves the analytics script only on its own deployments. */}
         {process.env.VERCEL && <Analytics />}
       </body>

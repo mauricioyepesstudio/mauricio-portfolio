@@ -1,3 +1,4 @@
+import { T } from "@/components/i18n/Lang";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -43,16 +44,16 @@ export default function SelectedClients() {
         <Reveal>
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="eyebrow mb-3">Qué hacemos</p>
+              <p className="eyebrow mb-3"><T k="Qué hacemos" /></p>
               <h2 className="font-sans text-[clamp(2rem,5vw,3.2rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-paper">
-                Marcas reales. <span className="font-serif italic text-gold">Toca un logo y mira el caso.</span>
+                <T k="Marcas reales." /> <span className="font-serif italic text-gold"><T k="Toca un logo y mira el caso." /></span>
               </h2>
             </div>
             <Link
               href="/portfolio"
               className="inline-flex min-h-11 items-center rounded-full border border-line px-6 py-3 text-sm text-paper transition hover:bg-paper hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
             >
-              Ver todos los casos
+              <T k="Ver todos los casos" />
             </Link>
           </div>
         </Reveal>
@@ -94,7 +95,7 @@ export default function SelectedClients() {
                         {client.name}
                       </span>
                       <span className="mt-1 block text-[11px] font-medium uppercase tracking-[0.14em] text-gold/70 transition-colors duration-300 group-hover:text-gold">
-                        {caseHref ? "Ver caso" : "Ver portafolio"}
+                        <T k={caseHref ? "Ver caso" : "Ver portafolio"} />
                       </span>
                     </span>
                   </Link>

@@ -1,8 +1,12 @@
+"use client";
+
+import { T, useTr } from "@/components/i18n/Lang";
 import Link from "next/link";
 import { Linkedin, Mail, ExternalLink } from "lucide-react";
 
 export default function Footer() {
   const year = new Date().getFullYear();
+  const tr = useTr();
 
   return (
     <footer className="overflow-x-clip border-t border-line">
@@ -15,51 +19,50 @@ export default function Footer() {
               Mauricio Yepes
             </p>
             <p className="text-bone text-sm mt-3 max-w-xs">
-              Creative direction, marketing strategy and multidisciplinary design —
-              from magazine publishing to international product launches.
+              <T k="Creative direction, marketing strategy and multidisciplinary design — from magazine publishing to international product launches." />
             </p>
           </div>
 
           <div className="min-w-0">
-            <p className="eyebrow mb-4">Navigate</p>
+            <p className="eyebrow mb-4"><T k="Navigate" /></p>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/portfolio" className="text-bone hover:text-paper transition-colors">
-                  Portfolio
+                  <T k="Portfolio" />
                 </Link>
               </li>
-              <li><Link href="/services" className="text-bone hover:text-paper transition-colors">Services & Plans</Link></li>
+              <li><Link href="/services" className="text-bone hover:text-paper transition-colors"><T k="Services & Plans" /></Link></li>
               {/* Oferta de entrada vigente: piloto de WhatsApp (misma del inicio). */}
               <li>
                 <a
-                  href={`https://wa.me/17866041733?text=${encodeURIComponent("Hola, quiero el piloto de WhatsApp de $299 por 30 días.")}`}
+                  href={`https://wa.me/17866041733?text=${encodeURIComponent(tr("Hola, quiero el piloto de WhatsApp de $299 por 30 días."))}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-bone hover:text-paper transition-colors"
                 >
-                  Piloto WhatsApp · $299 / 30 días
+                  <T k="Piloto WhatsApp · $299 / 30 días" />
                 </a>
               </li>
               <li>
                 <Link href="/about" className="text-bone hover:text-paper transition-colors">
-                  About
+                  <T k="About" />
                 </Link>
               </li>
               <li>
                 <Link href="/resume" className="text-bone hover:text-paper transition-colors">
-                  Resume
+                  <T k="Resume" />
                 </Link>
               </li>
               <li>
                 <Link href="/contact" className="text-bone hover:text-paper transition-colors">
-                  Contact
+                  <T k="Contact" />
                 </Link>
               </li>
             </ul>
           </div>
 
           <div className="min-w-0">
-            <p className="eyebrow mb-4">Connect</p>
+            <p className="eyebrow mb-4"><T k="Connect" /></p>
             <ul className="space-y-3 text-sm">
               <li>
                 <a
@@ -95,8 +98,8 @@ export default function Footer() {
         </div>
 
         <div className="mt-16 flex min-w-0 flex-col gap-4 border-t border-line pt-8 text-xs text-bone md:flex-row md:justify-between">
-          <p className="min-w-0">© {year} Mauricio Yepes. All rights reserved.</p>
-          <p className="min-w-0 shrink-0">Miami, FL · Available for select engagements</p>
+          <p className="min-w-0">© {year} Mauricio Yepes. <T k="All rights reserved." /></p>
+          <p className="min-w-0 shrink-0"><T k="Miami, FL · Available for select engagements" /></p>
         </div>
       </div>
     </footer>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTr } from "@/components/i18n/Lang";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
@@ -34,6 +35,7 @@ const solutions = [
 const connects = ["WhatsApp", "Gmail", "Google Calendar", "Stripe", "QuickBooks", "Google Business"];
 
 export default function Solutions() {
+  const tr = useTr();
   const [ind, setInd] = useState(0);
   const [step, setStep] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -47,33 +49,32 @@ export default function Solutions() {
   }, [reduce, paused]);
 
   const panel = [
-    { label: "WhatsApp", title: d.ask, note: "Respuesta automática en español o inglés" },
-    { label: "Clientes", title: `${d.client} · ${d.job}`, note: "Ficha creada con nombre, teléfono y pedido" },
-    { label: "Cotización", title: `${d.job}: ${d.price}`, note: "Enviada con enlace para aprobar" },
-    { label: "Agenda", title: d.visit, note: "Recordatorio enviado al cliente y a tu equipo" },
-    { label: "Cobro", title: `${d.price} recibido`, note: "Pago en línea registrado en su ficha" },
+    { label: "WhatsApp", title: tr(d.ask), note: "Respuesta automática en español o inglés" },
+    { label: "Clientes", title: `${d.client} · ${tr(d.job)}`, note: "Ficha creada con nombre, teléfono y pedido" },
+    { label: "Cotización", title: `${tr(d.job)}: ${d.price}`, note: "Enviada con enlace para aprobar" },
+    { label: "Agenda", title: tr(d.visit), note: "Recordatorio enviado al cliente y a tu equipo" },
+    { label: "Cobro", title: `${d.price} ${tr("recibido")}`, note: "Pago en línea registrado en su ficha" },
   ][step];
 
   return (
     <section id="demos" className="bg-ink py-24 lg:py-32">
       <div className="container-px mx-auto w-full max-w-content">
-        <p className="text-xs font-bold uppercase tracking-[0.34em] text-gold">Sistemas para tu negocio</p>
-        <h2 className="mt-5 max-w-4xl text-display-lg font-black text-paper">Del primer mensaje al trabajo cobrado.</h2>
+        <p className="text-xs font-bold uppercase tracking-[0.34em] text-gold">{tr("Sistemas para tu negocio")}</p>
+        <h2 className="mt-5 max-w-4xl text-display-lg font-black text-paper">{tr("Del primer mensaje al trabajo cobrado.")}</h2>
         <p className="mt-6 max-w-2xl text-lg leading-8 text-bone">
-          Tu web, tu WhatsApp y tus clientes en un solo sistema, construido alrededor de tu forma de trabajar.
-          Sigue a un cliente de principio a fin.
+          {tr("Tu web, tu WhatsApp y tus clientes en un solo sistema, construido alrededor de tu forma de trabajar. Sigue a un cliente de principio a fin.")}
         </p>
 
-        <div className="mt-10 flex flex-wrap gap-3" role="group" aria-label="Elige tu tipo de negocio">
+        <div className="mt-10 flex flex-wrap gap-3" role="group" aria-label={tr("Elige tu tipo de negocio")}>
           {industries.map((x, i) => (
             <button
-              key={x.name}
+              key={tr(x.name)}
               type="button"
               aria-pressed={i === ind}
               onClick={() => { setInd(i); setStep(0); }}
               className={`min-h-11 border px-5 text-sm font-bold transition ${i === ind ? "border-gold bg-gold text-black" : "border-line text-paper hover:border-gold"}`}
             >
-              {x.name}
+              {tr(x.name)}
             </button>
           ))}
         </div>
@@ -95,7 +96,7 @@ export default function Solutions() {
                   className={`flex min-h-14 w-full items-center gap-4 px-5 text-left font-bold transition ${i === step ? "bg-paper text-ink" : "text-bone hover:text-paper"}`}
                 >
                   <span className="font-serif text-xl">{i + 1}</span>
-                  {s}
+                  {tr(s)}
                 </button>
               </li>
             ))}
@@ -108,20 +109,20 @@ export default function Solutions() {
               transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               className="w-full max-w-xl rounded-2xl bg-paper p-6 text-ink shadow-2xl sm:p-8"
             >
-              <p className="text-xs font-black uppercase tracking-[0.24em] opacity-60">{panel.label}</p>
+              <p className="text-xs font-black uppercase tracking-[0.24em] opacity-60">{tr(panel.label)}</p>
               <p className="mt-4 text-2xl font-black leading-tight sm:text-3xl">{panel.title}</p>
-              <p className="mt-4 border-t border-black/10 pt-4 text-sm font-semibold opacity-70">{panel.note}</p>
+              <p className="mt-4 border-t border-black/10 pt-4 text-sm font-semibold opacity-70">{tr(panel.note)}</p>
             </motion.div>
           </div>
         </div>
-        <p className="mt-3 text-xs text-bone">Ejemplo ilustrativo: nombres, precios y horarios no son de clientes reales.</p>
+        <p className="mt-3 text-xs text-bone">{tr("Ejemplo ilustrativo: nombres, precios y horarios no son de clientes reales.")}</p>
 
-        <h3 className="mt-24 max-w-3xl text-3xl font-black leading-tight text-paper sm:text-4xl">Empieza por lo que más te duele. Suma el resto cuando lo necesites.</h3>
+        <h3 className="mt-24 max-w-3xl text-3xl font-black leading-tight text-paper sm:text-4xl">{tr("Empieza por lo que más te duele. Suma el resto cuando lo necesites.")}</h3>
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {solutions.map((s) => (
             <li key={s.title}>
               <a
-                href={WA + encodeURIComponent(`Hola, quiero ver la solución: ${s.title}`)}
+                href={WA + encodeURIComponent(`${tr("Hola, quiero ver la solución:")} ${tr(s.title)}`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group block h-full bg-paper p-5 text-ink transition hover:-translate-y-1"
@@ -130,21 +131,21 @@ export default function Solutions() {
                   <span className="mb-3 block h-1.5 w-16 bg-gold transition-all duration-500 group-hover:w-full" />
                   {s.rows.map(([a, b]) => (
                     <span key={a} className="flex items-center justify-between gap-3 border-t border-black/5 py-2 text-sm">
-                      <span className="font-semibold">{a}</span>
-                      <span className="text-xs font-bold opacity-60">{b}</span>
+                      <span className="font-semibold">{tr(a)}</span>
+                      <span className="text-xs font-bold opacity-60">{tr(b)}</span>
                     </span>
                   ))}
                 </span>
-                <span className="mt-5 block text-xl font-black">{s.title}</span>
-                <span className="mt-1 block text-sm opacity-70">{s.line}</span>
-                <span className="mt-4 block text-sm font-bold underline">Quiero verlo para mi negocio</span>
+                <span className="mt-5 block text-xl font-black">{tr(s.title)}</span>
+                <span className="mt-1 block text-sm opacity-70">{tr(s.line)}</span>
+                <span className="mt-4 block text-sm font-bold underline">{tr("Quiero verlo para mi negocio")}</span>
               </a>
             </li>
           ))}
         </ul>
 
         <div className="mt-16 border-y border-line py-8">
-          <p className="text-sm font-bold text-paper">Lo conectamos con las herramientas que ya usas</p>
+          <p className="text-sm font-bold text-paper">{tr("Lo conectamos con las herramientas que ya usas")}</p>
           <ul className="mt-4 flex flex-wrap gap-x-10 gap-y-3 text-lg font-bold text-bone">
             {connects.map((c) => <li key={c}>{c}</li>)}
           </ul>
@@ -153,12 +154,10 @@ export default function Solutions() {
         <div className="mt-16 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <div className="max-w-3xl">
             <p className="text-2xl font-bold leading-9 text-paper">
-              Piloto de atención por WhatsApp: <span className="text-gold">$299 por 30 días</span>, sin permanencia.
+              {tr("Piloto de atención por WhatsApp:")} <span className="text-gold">{tr("$299 por 30 días")}</span>, {tr("sin permanencia.")}
             </p>
             <p className="mt-4 leading-7 text-bone">
-              Acordamos por escrito qué mensajes se contestan y qué queda registrado. Si no se cumple en esos 30 días,
-              te devolvemos los $299. Si continúas, se descuentan de tu instalación. No prometemos ventas.
-              El sistema completo se cotiza según lo que necesites.
+              {tr("Acordamos por escrito qué mensajes se contestan y qué queda registrado. Si no se cumple en esos 30 días, te devolvemos los $299. Si continúas, se descuentan de tu instalación. No prometemos ventas. El sistema completo se cotiza según lo que necesites.")}
             </p>
           </div>
           <a
@@ -167,15 +166,15 @@ export default function Solutions() {
             rel="noopener noreferrer"
             className="inline-flex min-h-14 items-center justify-center bg-gold px-10 py-4 font-bold text-black transition hover:scale-105"
           >
-            Quiero ver mi sistema
+            {tr("Quiero ver mi sistema")}
           </a>
         </div>
 
-        <nav aria-label="Ejemplos de páginas web" className="mt-14 text-sm text-bone">
-          <span className="font-bold text-paper">Ejemplos de páginas web por oficio: </span>
+        <nav aria-label={tr("Ejemplos de páginas web")} className="mt-14 text-sm text-bone">
+          <span className="font-bold text-paper">{tr("Ejemplos de páginas web por oficio:")} </span>
           {demos.map((x) => (
             <Link key={x.slug} href={`/demos/${x.slug}`} className="ml-4 inline-flex min-h-11 items-center underline hover:text-gold">
-              {x.trade}
+              {tr(x.trade)}
             </Link>
           ))}
         </nav>

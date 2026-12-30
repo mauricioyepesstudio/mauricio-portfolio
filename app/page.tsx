@@ -18,12 +18,12 @@ export const metadata: Metadata = {
  */
 export default function HomePage() {
   return (
-    <div lang="es">
+    <>
       <RGEHero />
       <Solutions />
       <SelectedClients />
       <SystemBrief />
       <Experience />
-    </div>
+    </>
   );
 }
