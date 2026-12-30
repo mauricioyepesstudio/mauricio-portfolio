@@ -4,6 +4,13 @@
 
 Agencia por departamentos (agentes y tareas recurrentes): `docs/cerebro/agencia.md`.
 
+## 2026-12-30 — Inicio: sección «Sistemas para tu negocio»
+
+- Pedido de Mauricio: reemplazar las tarjetas de demos por sistemas que entienda el dueño (CRM, cotizaciones y cobros, agenda, trabajos, portal, soporte), con recorrido de un cliente por industria. Pantallas ilustrativas, rotuladas como ejemplo.
+- Piloto $299/30 días: se publica la condición de devolución si no se cumple lo acordado por escrito, y abono a la instalación. No se prometen ventas.
+- Las páginas `/demos/[slug]` siguen, enlazadas al final de la sección.
+- Validado: TypeScript, lint, build y 8 anchos (360–1920) sin desbordes ni errores de consola.
+
 ## 2026-10-28 — Super agencia: piloto sin cobro en /services
 
 - Pedido de Mauricio (28-oct): ejecutar la super agencia con piloto sin cobro, que cada botón funcione y cada servicio tenga equipo.
