@@ -90,10 +90,10 @@ void main(){
   float gold = burst*0.85;
   vec2 px = center + vec2(x, y)*box.y*persp;
   vec2 away = px - mouse; float dist = length(away);
-  float push = smoothstep(110.0, 0.0, dist);
-  px += normalize(away + 0.001) * push * 60.0;
+  float push = smoothstep(90.0, 0.0, dist);
+  px += normalize(away + 0.001) * push * 9.0;
   gl_Position = vec4(px.x/res.x*2.0-1.0, 1.0-px.y/res.y*2.0, 0.0, 1.0);
-  gl_PointSize = size*persp*mix(0.55,1.0,k)*(1.0+push*0.8);
+  gl_PointSize = size*persp*mix(0.55,1.0,k)*(1.0+push*0.6);
   vC = mix(mix(cA, cB, d), vec3(0.83, 0.68, 0.43)*(0.75 + 0.45*rnd.w), gold) + push*0.25;
   vA = mix(0.7, max(fade, push), k);
 }`;
@@ -521,6 +521,7 @@ export default function RGEHero() {
     <section ref={root} className="relative bg-ink" style={{ height: live ? "500vh" : "auto" }}>
       <div className={live ? "sticky top-0 h-svh overflow-hidden" : "relative overflow-hidden pt-28"}>
         <canvas ref={canvas} aria-hidden className={live ? "absolute inset-0 h-full w-full" : "hidden"} />
+        {live && <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/90 to-transparent" />}
         {live && (
           <div ref={veil} aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(10,10,10,.97)_0%,rgba(10,10,10,.9)_40%,rgba(10,10,10,.2)_68%,rgba(10,10,10,.4)_100%)] lg:bg-[linear-gradient(to_right,rgba(10,10,10,.96)_0%,rgba(10,10,10,.88)_34%,rgba(10,10,10,.35)_62%,rgba(10,10,10,.08)_100%)]" />
         )}
