@@ -45,7 +45,7 @@ export default function Nav() {
   }, [pathname]);
 
   useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 768px)");
+    const desktop = window.matchMedia("(min-width: 1024px)");
     const closeOnDesktop = () => {
       if (desktop.matches) setOpen(false);
     };
@@ -112,7 +112,7 @@ export default function Nav() {
             <BrandWordmark as="span" />
           </Link>
 
-          <ul className="hidden items-center gap-5 lg:gap-8 md:flex">
+          <ul className="hidden items-center gap-3 lg:flex xl:gap-8">
             {links.map((link) => {
               const active =
                 pathname === link.href ||
@@ -123,7 +123,7 @@ export default function Nav() {
                   <Link
                     href={link.href}
                     aria-current={active ? "page" : undefined}
-                    className={`relative text-sm uppercase tracking-[0.16em] transition-colors ${
+                    className={`relative whitespace-nowrap text-xs uppercase tracking-[0.08em] xl:text-sm xl:tracking-[0.16em] transition-colors ${
                       active ? "text-paper" : "text-bone hover:text-paper"
                     }`}
                   >
@@ -143,17 +143,17 @@ export default function Nav() {
 
           <Link
             href="/contact"
-            className="hidden rounded-full border border-white/10 px-6 py-3 text-xs uppercase tracking-[0.28em] text-paper transition-all duration-300 hover:scale-105 hover:bg-paper hover:text-black md:inline-flex"
+            className="hidden rounded-full border border-white/10 px-6 py-3 text-xs uppercase tracking-[0.28em] text-paper transition-all duration-300 hover:scale-105 hover:bg-paper hover:text-black xl:inline-flex"
           >
             {tr("Let's Talk")}
           </Link>
 
-          <LanguageSwitch className="ml-auto md:ml-0" />
+          <LanguageSwitch className="ml-auto lg:ml-0" />
 
           <button
             ref={toggleRef}
             onClick={() => setOpen(!open)}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold md:hidden"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold lg:hidden"
             aria-label={open ? "Close navigation" : "Open navigation"}
             aria-expanded={open}
             aria-controls="mobile-navigation"
@@ -181,7 +181,7 @@ export default function Nav() {
               transition={{
                 duration: 0.35,
               }}
-              className="overflow-hidden md:hidden"
+              className="overflow-hidden lg:hidden"
             >
               <div className="border-t border-white/10 px-8 py-8">
                 <ul className="space-y-6">
