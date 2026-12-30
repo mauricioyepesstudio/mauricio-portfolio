@@ -12,6 +12,7 @@ import BrandWordmark from "@/components/BrandWordmark";
 const links = [
   { href: "/#work", label: "Casos" },
   { href: "/#brief", label: "Brief" },
+  { href: "/kits", label: "Kits" },
   { href: "/resume", label: "Quién soy" },
   { href: "/building", label: "Building" },
   { href: "/contact", label: "Contact" },

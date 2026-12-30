@@ -7,7 +7,7 @@ import { EN, ES } from "@/lib/i18n-dict";
 export type Lang = "es" | "en";
 
 /** Rutas con texto completo en los dos idiomas. */
-const BILINGUAL = ["/", "/contact", "/real-group-entertainment"];
+const BILINGUAL = ["/", "/contact", "/real-group-entertainment", "/kits"];
 const KEY = "rge_lang";
 
 const Ctx = createContext<{ lang: Lang; bilingual: boolean; choose: (l: Lang) => void }>({
@@ -30,7 +30,7 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   // El HTML del servidor conserva el idioma original de cada página (SEO).
-  const original: Lang = pathname === "/" ? "es" : "en";
+  const original: Lang = pathname === "/" || pathname === "/kits" ? "es" : "en";
   const lang: Lang = bilingual ? chosen ?? original : "en";
 
   useEffect(() => {
