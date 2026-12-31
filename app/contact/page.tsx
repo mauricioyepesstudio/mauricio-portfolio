@@ -20,8 +20,8 @@ export const metadata: Metadata = pageMetadata({
 
 const email = {
   label: "Email",
-  value: "rgentertainmentmanagement@gmail.com",
-  href: "mailto:rgentertainmentmanagement@gmail.com",
+  value: "mauricio@realgroupentertainment.com",
+  href: "mailto:mauricio@realgroupentertainment.com",
   icon: Mail,
 };
 

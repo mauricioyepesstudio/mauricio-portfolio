@@ -67,11 +67,11 @@ export default function Footer() {
             <ul className="space-y-3 text-sm">
               <li>
                 <a
-                  href="mailto:rgentertainmentmanagement@gmail.com"
+                  href="mailto:mauricio@realgroupentertainment.com"
                   className="flex items-start gap-2 text-bone hover:text-paper transition-colors"
                 >
                   <Mail size={16} className="mt-0.5 shrink-0" />
-                  <span className="min-w-0 break-all">rgentertainmentmanagement@gmail.com</span>
+                  <span className="min-w-0 break-all">mauricio@realgroupentertainment.com</span>
                 </a>
               </li>
               <li>

@@ -199,7 +199,7 @@ export default function ContactForm() {
             className="text-sm text-red-400"
           >
             {tr("Something went wrong. Please email")}{" "}
-            <a href="mailto:rgentertainmentmanagement@gmail.com" className="underline">rgentertainmentmanagement@gmail.com</a> {tr("directly.")}
+            <a href="mailto:mauricio@realgroupentertainment.com" className="underline">mauricio@realgroupentertainment.com</a> {tr("directly.")}
           </motion.p>
         )}
       </AnimatePresence>

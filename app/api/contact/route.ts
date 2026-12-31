@@ -53,7 +53,7 @@ export async function POST(req: Request) {
     const send = (from: string) =>
       resend.emails.send({
         from,
-        to: "rgentertainmentmanagement@gmail.com",
+        to: "mauricio@realgroupentertainment.com",
         replyTo: email,
         subject: topicLabel ? `New ${topicLabel} inquiry from ${name}` : `New Portfolio Inquiry from ${name}`,
         html: `

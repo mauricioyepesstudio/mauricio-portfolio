@@ -85,7 +85,7 @@ export default function KitsPage() {
           <p><T k="Pago seguro con tarjeta en Stripe. El cargo aparece en tu estado de cuenta como REAL GROUP." /></p>
           <p><T k="Licencia para tu propio negocio; no se permite revender ni redistribuir las plantillas." /></p>
           <p><T k="Producto digital: no hay reembolsos una vez entregado el PDF. Si un enlace no abre o el archivo llega dañado, lo resolvemos o devolvemos el dinero dentro de 14 días." /></p>
-          <p><T k="Soporte:" /> <a className="underline" href="mailto:rgentertainmentmanagement@gmail.com">rgentertainmentmanagement@gmail.com</a></p>
+          <p><T k="Soporte:" /> <a className="underline" href="mailto:mauricio@realgroupentertainment.com">mauricio@realgroupentertainment.com</a></p>
         </div>
       </div>
     </div>
