@@ -79,7 +79,7 @@ void main(){
 }`;
 
 // Muro de piezas en columnas, algo inclinado, del tamaño de la pantalla.
-function wall(imgs: HTMLImageElement[], w: number, h: number) {
+function wall(imgs: HTMLImageElement[], w: number, h: number, desk: boolean) {
   const c = document.createElement("canvas");
   c.width = w;
   c.height = h;
@@ -89,8 +89,10 @@ function wall(imgs: HTMLImageElement[], w: number, h: number) {
   g.translate(w / 2, h / 2);
   g.rotate(-0.1);
   g.translate(-w / 2, -h / 2);
-  const cols = w > h ? 5 : 3;
-  const cw = (w * 1.2) / cols;
+  // En computador el muro ocupa solo la derecha, con piezas más pequeñas y enteras; el texto queda sobre fondo limpio.
+  const cols = desk ? 4 : w > h ? 5 : 3;
+  const cw = desk ? (w * 0.63) / cols : (w * 1.2) / cols;
+  const x0 = desk ? w * 0.42 : -w * 0.1;
   const gap = cw * 0.045;
   let n = 0;
   for (let col = 0; col < cols; col++) {
@@ -98,7 +100,7 @@ function wall(imgs: HTMLImageElement[], w: number, h: number) {
     while (y < h * 1.2) {
       const im = imgs[n++ % imgs.length];
       const th = Math.min(cw * 1.45, Math.max(cw * 0.6, (cw * im.height) / im.width));
-      const x = -w * 0.1 + col * cw;
+      const x = x0 + col * cw;
       const s = Math.max(cw / im.width, th / im.height);
       g.save();
       g.beginPath();
@@ -246,7 +248,7 @@ export default function RGEHero() {
       const imgs = WALLS[i].map((x) => loaded.get(x)).filter((x): x is HTMLImageElement => !!x);
       if (imgs.length < WALLS[i].length) return;
       const [w, h] = size();
-      put(i, wall(imgs, w, h));
+      put(i, wall(imgs, w, h, vw >= 1024));
     };
     const buildPhone = () => {
       const [w, h] = size();
@@ -365,7 +367,7 @@ export default function RGEHero() {
       <div className={live ? "sticky top-0 h-svh overflow-hidden" : "relative overflow-hidden pt-28"}>
         <canvas ref={canvas} aria-hidden className={live ? "absolute inset-0 h-full w-full" : "hidden"} />
         {live && (
-          <div ref={veil} aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(10,10,10,.97)_0%,rgba(10,10,10,.9)_40%,rgba(10,10,10,.2)_68%,rgba(10,10,10,.4)_100%)] lg:bg-[linear-gradient(to_right,rgba(10,10,10,.96)_0%,rgba(10,10,10,.88)_34%,rgba(10,10,10,.35)_62%,rgba(10,10,10,.08)_100%)]" />
+          <div ref={veil} aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(10,10,10,.97)_0%,rgba(10,10,10,.9)_40%,rgba(10,10,10,.2)_68%,rgba(10,10,10,.4)_100%)] lg:bg-[linear-gradient(to_bottom,rgba(10,10,10,.96)_0px,rgba(10,10,10,.85)_70px,rgba(10,10,10,0)_150px),linear-gradient(to_right,#0a0a0a_0%,#0a0a0a_37%,rgba(10,10,10,0)_48%)]" />
         )}
 
         <div className={`container-px pointer-events-none relative z-10 mx-auto w-full max-w-[1600px] ${live ? "h-full" : ""}`}>
@@ -378,12 +380,12 @@ export default function RGEHero() {
                 style={live && i > 0 ? { opacity: 0, visibility: "hidden" } : undefined}
                 className={
                   live
-                    ? "absolute inset-x-6 bottom-10 sm:inset-x-10 lg:bottom-auto lg:right-auto lg:top-1/2 lg:-mt-[210px] lg:max-w-[46%]"
+                    ? "absolute inset-x-6 bottom-10 sm:inset-x-10 lg:bottom-auto lg:right-auto lg:top-1/2 lg:-mt-[210px] lg:max-w-[34%]"
                     : "pointer-events-auto max-w-2xl py-10"
                 }
               >
                 <p className="text-[11px] font-bold uppercase tracking-[0.34em] text-gold sm:text-xs">{tr(s.tag)}</p>
-                <Title className="mt-3 text-[clamp(2.6rem,6.6vw,6.6rem)] font-black leading-[0.95] tracking-tight text-paper lg:mt-5">
+                <Title className="mt-3 text-[clamp(2.6rem,6.6vw,6.6rem)] lg:text-[clamp(2.8rem,4.3vw,5.4rem)] font-black leading-[0.95] tracking-tight text-paper lg:mt-5">
                   {tr(s.title)}
                   <br />
                   <span className="text-gold">{tr(s.gold)}</span>
