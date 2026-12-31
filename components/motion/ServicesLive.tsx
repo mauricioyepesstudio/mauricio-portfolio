@@ -17,14 +17,14 @@ function Stage({ n, tr }: { n: number; tr: (s: string) => string }) {
   const d = (k: number) => ({ animationDelay: `${k * 0.14}s` });
   if (n === 0) return (
     <div className="grid h-full grid-cols-4 grid-rows-3 gap-3">
-      <div className="pop col-span-2 row-span-3 overflow-hidden rounded-2xl" style={d(0)}><Img src={`${P}/getlost/brand/hero/getlost-brand-hero.webp`} /></div>
+      <div className="pop col-span-2 row-span-3 overflow-hidden rounded-2xl" style={d(0)}><Img src={`${P}/getlost/brand/hero/getlost-brand-hero.webp`} className="!object-contain bg-black" /></div>
       {["#b08d57", "#f4f2ee", "#2b2fa3", "#6d3fa8"].map((c, i) => <div key={c} className="pop rounded-2xl" style={{ background: c, ...d(i + 1) }} />)}
       <div className="pop col-span-2 flex items-center justify-center rounded-2xl bg-white/5 font-serif text-6xl italic text-paper" style={d(5)}>Aa</div>
     </div>
   );
   if (n === 1) return (
     <div className="grid h-full grid-cols-3 gap-3">
-      {[`${P}/microbeau/beauty-in-authenticity/hero/microbeau-beauty-in-authenticity-hero.jpg`, `${P}/getlost/new-products/hero/getlost-new-products-hero.webp`, `${P}/evenflo/true-lips-campaign/hero/evenflo-true-lips-campaign-hero.jpg`].map((s, i) => (
+      {[`${P}/evenflo/blonde-to-brunette-campaign/social/posts/evenflo-b2b-social-post-1.jpg`, `${P}/getlost/new-products/hero/getlost-new-products-hero.webp`, `${P}/resource-living/campaigns/02-pool-leads/social/sep-2026/pools-backyard-post.jpg`].map((s, i) => (
         <div key={s} className="develop overflow-hidden rounded-2xl" style={d(i * 3)}><Img src={s} /></div>
       ))}
     </div>
