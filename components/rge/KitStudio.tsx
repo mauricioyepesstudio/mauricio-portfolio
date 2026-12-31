@@ -72,7 +72,7 @@ const NICHES: Niche[] = [
 ];
 
 const LAYOUTS: Layout[] = ["portada", "arco", "marco"];
-const DESIGNS = NICHES.flatMap((n) => LAYOUTS.map((layout) => ({ key: `${n.id}-${layout}`, niche: n, layout })));
+export const DESIGNS = NICHES.flatMap((n) => LAYOUTS.map((layout) => ({ key: `${n.id}-${layout}`, niche: n, layout })));
 
 function cover(ctx: CanvasRenderingContext2D, img: HTMLImageElement, x: number, y: number, w: number, h: number) {
   const s = Math.max(w / img.naturalWidth, h / img.naturalHeight);
@@ -249,7 +249,7 @@ async function fonts() {
 
 const photoOf = (id: string) => `/brand/rge/kits-studio/${id}.webp`;
 
-function Thumb({ design, onPick, active, label }: { design: (typeof DESIGNS)[number]; onPick: () => void; active: boolean; label: string }) {
+export function Thumb({ design, onPick, active, label }: { design: (typeof DESIGNS)[number]; onPick: () => void; active: boolean; label: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     let off = false;

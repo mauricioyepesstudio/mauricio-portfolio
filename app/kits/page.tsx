@@ -3,6 +3,7 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import Portal from "@/components/rge/Portal";
 import KitStudio from "@/components/rge/KitStudio";
+import KitFan from "@/components/rge/KitFan";
 import { T } from "@/components/i18n/Lang";
 import { pageMetadata } from "@/lib/seo";
 
@@ -42,6 +43,8 @@ export default function KitsPage() {
           </a>
         </div>
       </header>
+
+      <KitFan />
 
       <div className="container-px mx-auto max-w-content">
         <div className="mt-20 max-w-3xl">
