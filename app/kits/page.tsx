@@ -44,6 +44,10 @@ export default function KitsPage() {
       </header>
 
       <div className="container-px mx-auto max-w-content">
+        <div className="mt-20 max-w-3xl">
+          <h2 className="text-3xl font-black text-paper sm:text-4xl"><T k="¿Qué es un kit?" /></h2>
+          <p className="mt-4 text-lg leading-8 text-bone"><T k="Son las publicaciones de redes de tu negocio ya diseñadas. Eliges el kit de tu oficio, cambias tu nombre y tus precios en Canva y publicas." /></p>
+        </div>
         <Reveal delay={0.1}>
           <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {kits.map((k) => (

@@ -132,6 +132,8 @@ export const EN: Record<string, string> = {
   "Recibe tu precio": "They get your price",
   "Se agenda": "It gets booked",
   "Te paga": "They pay you",
+  "¿Qué es un kit?": "What is a kit?",
+  "Son las publicaciones de redes de tu negocio ya diseñadas. Eliges el kit de tu oficio, cambias tu nombre y tus precios en Canva y publicas.": "Your business's social posts, already designed. Pick the kit for your trade, change your name and prices in Canva, and post.",
   "Cliente": "Client",
   "Trabajo": "Job",
   "Teléfono": "Phone",
