@@ -7,7 +7,7 @@ import { EN, ES } from "@/lib/i18n-dict";
 export type Lang = "es" | "en";
 
 /** Rutas con texto completo en los dos idiomas. */
-const BILINGUAL = ["/", "/contact", "/real-group-entertainment", "/kits"];
+const BILINGUAL = ["/", "/contact", "/real-group-entertainment", "/crear", "/kits"];
 const KEY = "rge_lang";
 
 const Ctx = createContext<{ lang: Lang; bilingual: boolean; choose: (l: Lang) => void }>({

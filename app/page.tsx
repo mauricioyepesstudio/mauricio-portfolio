@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/site";
 import RGEHero from "@/components/rge/Hero";
-import Solutions from "@/components/rge/Solutions";
+import ServicesLive from "@/components/motion/ServicesLive";
+import Cases from "@/components/motion/Cases";
 import SelectedClients from "@/components/SelectedClients";
 import SystemBrief from "@/components/rge/SystemBrief";
 import Experience from "@/components/Experience";
@@ -20,7 +21,8 @@ export default function HomePage() {
   return (
     <>
       <RGEHero />
-      <Solutions />
+      <ServicesLive />
+      <Cases />
       <SelectedClients />
       <SystemBrief />
       <Experience />
