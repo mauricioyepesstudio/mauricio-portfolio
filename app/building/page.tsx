@@ -38,7 +38,7 @@ export default function BuildingPage() {
         </p>
         <Link href="/real-group-entertainment" className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm text-gold underline underline-offset-4">Explore Real Group Entertainment <ArrowUpRight size={15} /></Link>
         <div className="mt-10 grid items-start gap-5 md:grid-cols-2">
-          {studioProjects.filter(project => project.slug !== "resource-living").map((project) => {
+          {studioProjects.map((project) => {
             const creative = getStudioCreative(project.slug);
             const system = studioSystems[project.slug];
             const updates = getStudioUpdates(project.slug).slice(0, 3);

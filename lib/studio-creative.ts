@@ -7,6 +7,11 @@ export function getStudioCreative(slug: string) {
     cover: "/studio/owner-statements/workflow.svg",
     images: ["/studio/owner-statements/workflow.svg"],
   };
+  if (slug === "resource-living") return {
+    strategy: "Magazine and social campaigns that connect South Florida homeowners with home-improvement providers, with one visual system across print and digital.",
+    cover: "/projects/resource-living/campaigns/06-broward-palm-beach-oct-2026/advertising/kitchens-baths-beautifully-lived-in.jpg",
+    images: ["/projects/resource-living/campaigns/06-broward-palm-beach-oct-2026/advertising/kitchens-baths-beautifully-lived-in.jpg", "/projects/resource-living/campaigns/06-broward-palm-beach-oct-2026/advertising/roofing-beauty-above-it-all.jpg", "/projects/resource-living/campaigns/06-broward-palm-beach-oct-2026/advertising/impact-windows-light-meets-strength.jpg", "/projects/resource-living/campaigns/06-broward-palm-beach-oct-2026/social/pool-teal-oasis.jpg", "/projects/resource-living/campaigns/06-broward-palm-beach-oct-2026/social/outdoor-kitchen-golden-hour.jpg", "/projects/resource-living/campaigns/06-broward-palm-beach-oct-2026/advertising/pavers-a-beautiful-first-impression.jpg"],
+  };
   if (slug === "evolusa") return {
     strategy: "Connect Spanish-speaking communities with relevant professionals through a clear next step, supported by a recognizable identity and educational content.",
     cover: "/brand/live-product/evolusa-hero-creative.webp",

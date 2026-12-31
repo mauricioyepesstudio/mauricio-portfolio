@@ -79,7 +79,7 @@ export default function ResumePage() {
 
                 <div className="flex min-w-0 items-start gap-3 text-bone">
                   <Mail size={18} className="mt-0.5 shrink-0" />
-                  <span className="break-all">rgentertainmentmanagement@gmail.com</span>
+                  <span className="break-all">mauricio@realgroupentertainment.com</span>
                 </div>
 
                 <div className="flex items-center gap-3 text-bone">
