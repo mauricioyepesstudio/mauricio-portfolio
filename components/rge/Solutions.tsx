@@ -1,10 +1,11 @@
 "use client";
 
 import { useTr } from "@/components/i18n/Lang";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { demos } from "@/lib/demos";
+import ScrollFlow from "@/components/rge/ScrollFlow";
 
 /**
  * Sistemas que Real Group construye para el negocio del cliente.
@@ -13,15 +14,6 @@ import { demos } from "@/lib/demos";
  */
 
 const WA = "https://wa.me/17866041733?text=";
-
-const industries = [
-  { name: "Construcción", ask: "Necesito estimado para remodelar la cocina", client: "Carlos R.", job: "Remodelación de cocina", price: "$8,400", visit: "Visita · mar 10:00" },
-  { name: "Aire acondicionado", ask: "Mi aire dejó de enfriar", client: "Ana M.", job: "Reparación de A/C", price: "$380", visit: "Técnico · hoy 3:00" },
-  { name: "Dental", ask: "Quiero una cita para implantes", client: "Luisa P.", job: "Evaluación de implantes", price: "$1,900", visit: "Cita · jue 9:30" },
-  { name: "Mudanzas", ask: "Me mudo el sábado, ¿cuánto cuesta?", client: "Jorge T.", job: "Mudanza de 2 cuartos", price: "$720", visit: "Camión · sáb 8:00" },
-];
-
-const steps = ["Te escribe", "Queda registrado", "Recibe tu precio", "Se agenda", "Te paga"];
 
 const solutions = [
   { title: "Clientes (CRM)", line: "No se te pierde ningún interesado.", rows: [["Nuevo", "4"], ["Cotizado", "7"], ["Ganado", "3"]] },
@@ -36,25 +28,7 @@ const connects = ["WhatsApp", "Gmail", "Google Calendar", "Stripe", "QuickBooks"
 
 export default function Solutions() {
   const tr = useTr();
-  const [ind, setInd] = useState(0);
-  const [step, setStep] = useState(0);
-  const [paused, setPaused] = useState(false);
   const reduce = useReducedMotion();
-  const d = industries[ind];
-
-  useEffect(() => {
-    if (reduce || paused) return;
-    const id = setInterval(() => setStep((s) => (s + 1) % steps.length), 2600);
-    return () => clearInterval(id);
-  }, [reduce, paused]);
-
-  const panel = [
-    { label: "WhatsApp", title: tr(d.ask), note: "Respuesta automática en español o inglés" },
-    { label: "Clientes", title: `${d.client} · ${tr(d.job)}`, note: "Ficha creada con nombre, teléfono y pedido" },
-    { label: "Cotización", title: `${tr(d.job)}: ${d.price}`, note: "Enviada con enlace para aprobar" },
-    { label: "Agenda", title: tr(d.visit), note: "Recordatorio enviado al cliente y a tu equipo" },
-    { label: "Cobro", title: `${d.price} ${tr("recibido")}`, note: "Pago en línea registrado en su ficha" },
-  ][step];
 
   return (
     <section id="demos" className="overflow-x-clip bg-ink py-24 lg:py-32">
@@ -64,60 +38,12 @@ export default function Solutions() {
         <p className="mt-6 max-w-2xl text-lg leading-8 text-bone">
           {tr("Tu web, tu WhatsApp y tus clientes en un solo sistema, construido alrededor de tu forma de trabajar. Sigue a un cliente de principio a fin.")}
         </p>
+      </div>
 
-        <div className="mt-10 flex flex-wrap gap-3" role="group" aria-label={tr("Elige tu tipo de negocio")}>
-          {industries.map((x, i) => (
-            <button
-              key={tr(x.name)}
-              type="button"
-              aria-pressed={i === ind}
-              onClick={() => { setInd(i); setStep(0); }}
-              className={`min-h-11 border px-5 text-sm font-bold transition ${i === ind ? "border-gold bg-gold text-black" : "border-line text-paper hover:border-gold"}`}
-            >
-              {tr(x.name)}
-            </button>
-          ))}
-        </div>
+      <ScrollFlow />
 
-        <div
-          className="mt-8 grid border border-line lg:grid-cols-[260px_1fr]"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-          onFocus={() => setPaused(true)}
-          onBlur={() => setPaused(false)}
-        >
-          <ol className="border-b border-line lg:border-b-0 lg:border-r">
-            {steps.map((s, i) => (
-              <li key={s}>
-                <button
-                  type="button"
-                  aria-current={i === step ? "step" : undefined}
-                  onClick={() => setStep(i)}
-                  className={`flex min-h-14 w-full items-center gap-4 px-5 text-left font-bold transition ${i === step ? "bg-paper text-ink" : "text-bone hover:text-paper"}`}
-                >
-                  <span className="font-serif text-xl">{i + 1}</span>
-                  {tr(s)}
-                </button>
-              </li>
-            ))}
-          </ol>
-          <div className="flex min-h-[320px] min-w-0 items-center justify-center bg-radial-fade p-6 sm:p-12">
-            <motion.div
-              key={`${ind}-${step}`}
-              initial={reduce ? false : { opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="w-full max-w-xl rounded-2xl bg-paper p-6 text-ink shadow-2xl sm:p-8"
-            >
-              <p className="text-xs font-black uppercase tracking-[0.24em] opacity-60">{tr(panel.label)}</p>
-              <p className="mt-4 text-2xl font-black leading-tight sm:text-3xl">{panel.title}</p>
-              <p className="mt-4 border-t border-black/10 pt-4 text-sm font-semibold opacity-70">{tr(panel.note)}</p>
-            </motion.div>
-          </div>
-        </div>
-        <p className="mt-3 text-xs text-bone">{tr("Ejemplo ilustrativo: nombres, precios y horarios no son de clientes reales.")}</p>
-
-        <h3 className="mt-24 max-w-3xl text-3xl font-black leading-tight text-paper sm:text-4xl">{tr("Empieza por lo que más te duele. Suma el resto cuando lo necesites.")}</h3>
+      <div className="container-px mx-auto w-full max-w-content">
+        <h3 className="mt-16 max-w-3xl text-3xl font-black leading-tight text-paper sm:text-4xl">{tr("Empieza por lo que más te duele. Suma el resto cuando lo necesites.")}</h3>
         <div className="relative mt-10">
           {/* luz dorada en movimiento detrás del vidrio */}
           <div aria-hidden className="pointer-events-none absolute -inset-x-10 -inset-y-16 overflow-hidden [mask-image:radial-gradient(closest-side,black,transparent)]">
