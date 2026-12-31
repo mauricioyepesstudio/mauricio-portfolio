@@ -31,7 +31,6 @@ export default function Footer() {
                   <T k="Portfolio" />
                 </Link>
               </li>
-              <li><Link href="/kits" className="text-bone hover:text-paper transition-colors"><T k="Kits de plantillas" /></Link></li>
               <li><Link href="/services" className="text-bone hover:text-paper transition-colors"><T k="Services & Plans" /></Link></li>
               {/* Oferta de entrada vigente: piloto de WhatsApp (misma del inicio). */}
               <li>
