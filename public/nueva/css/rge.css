@@ -1,0 +1,23 @@
+@font-face{font-family:Noto;font-weight:400;src:url(../fonts/noto-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Noto;font-weight:500;src:url(../fonts/noto-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Noto;font-weight:700;src:url(../fonts/noto-700.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Noto;font-weight:800;src:url(../fonts/noto-800.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Serif;font-style:italic;src:url(../fonts/serif.woff2) format("woff2");font-display:swap}
+:root{--color-text:#f4f2ee;--color-bg:#0a0a0a;--color-link:#c9c6bd;--color-link-hover:#e8c988;--color-label:#d9b36c;--color-text-alt:#c9c6bd;--color-caption:#f4f2ee}
+body{font-family:Noto,system-ui,sans-serif}
+.frame{opacity:1}
+.frame__title{font-weight:800;letter-spacing:.04em;color:var(--color-text)}
+#lang{background:none;border:1px solid rgba(244,242,238,.3);border-radius:99px;color:var(--color-text);font:inherit;padding:.3em .9em;cursor:pointer;pointer-events:auto}
+.project__title{font-weight:800;letter-spacing:-.02em;text-transform:uppercase;font-size:clamp(2.4rem,11vw,8rem)}
+.project__title-line{display:block}
+.accent{font-family:Serif,serif;font-style:italic;font-weight:400;text-transform:none;color:#e8c988}
+.project__heading{font-size:clamp(1.4rem,3vw,2.2rem);font-weight:700;margin-bottom:.6rem}
+.project--details p,.project__mission p{font-size:1.1rem;line-height:1.55}
+.caption{font-weight:700;text-shadow:0 2px 24px rgba(0,0,0,.85)}
+.caption p{font-weight:500}
+.gallery--switch.gallery--one .gallery__item,.gallery--one .gallery__item{filter:brightness(.6)}
+.frame a:focus,.cta a:focus{background-color:transparent}
+.cta .cta__link:focus{background:#d9b36c}
+@media (max-width:600px){.gallery--stack .gallery__item{width:58vw;height:77vw;border-radius:12px}.gallery--stack{gap:1rem}}
+.cta__title{margin:0;font-size:clamp(2.5rem,8vw,6rem);font-family:Serif,serif;font-style:italic;font-weight:400}
+.cta .cta__link{border-color:#d9b36c;background:#d9b36c;color:#0a0a0a;font-weight:700}

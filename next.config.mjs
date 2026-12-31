@@ -31,6 +31,7 @@ const nextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
+        { source: "/nueva", destination: "/nueva/index.html" },
         {
           source: "/projects/south-florida-home-magazine/:path*",
           destination: "/projects/resource-living/:path*",
