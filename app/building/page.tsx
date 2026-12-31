@@ -7,6 +7,7 @@ import { studioSystems } from "@/lib/studio-systems";
 import { studioProjects } from "@/lib/studio-projects";
 import { pageMetadata } from "@/lib/seo";
 import { getStudioUpdates } from "@/lib/studio-updates";
+import { platformTours } from "@/lib/platform-tours";
 import { getBrandBook } from "@/lib/studio-brandbooks";
 import BrandBook, { PieceGrid } from "@/components/BrandBook";
 
@@ -91,6 +92,7 @@ export default function BuildingPage() {
               </ol>
               </details>}
               <div className="mt-8 flex flex-wrap gap-3">
+                {platformTours[project.slug] && <Link href={`/building/${project.slug}`} className="inline-flex items-center gap-2 rounded-full bg-gold px-5 py-3 text-sm font-semibold text-black">See inside the platform <ArrowUpRight size={15}/></Link>}
                 {project.portfolioHref && <Link href={project.portfolioHref} className="inline-flex items-center gap-2 rounded-full bg-paper px-5 py-3 text-sm text-black">Explore case study <ArrowUpRight size={15}/></Link>}
                 {project.href && <a href={project.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm text-paper hover:border-paper">Open public product <ArrowUpRight size={15}/></a>}
               </div>
