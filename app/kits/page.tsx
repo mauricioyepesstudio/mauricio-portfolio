@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import Portal from "@/components/rge/Portal";
 import KitStudio from "@/components/rge/KitStudio";
 import { T } from "@/components/i18n/Lang";
 import { pageMetadata } from "@/lib/seo";
@@ -24,27 +24,26 @@ const kits = [
 
 export default function KitsPage() {
   return (
-    <div className="pb-24 pt-28 sm:pt-36 md:pb-32">
-      <div className="container-px mx-auto max-w-content">
-        <Reveal>
-          <div className="mb-6 flex items-center gap-4">
-            <Image src="/brand/rge/rge-mark-white.png" alt="Real Group Entertainment" width={56} height={61} className="h-14 w-auto" />
-            <p className="eyebrow">Real Group Entertainment</p>
-          </div>
-          <h1 className="max-w-4xl text-[clamp(2.5rem,8vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-paper">
+    <div className="pb-24 md:pb-32">
+      <header className="relative flex min-h-[max(640px,100svh)] flex-col justify-end overflow-hidden bg-ink pb-12 pt-28">
+        <Portal />
+        <div className="container-px relative z-10 mx-auto flex w-full max-w-content flex-col items-center text-center">
+          <h1 className="max-w-4xl text-[clamp(2.4rem,7vw,4.5rem)] font-black leading-[0.97] tracking-tight text-paper">
             <T k="Las redes de tu negocio, listas hoy." />
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-7 text-bone sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-7 text-paper/90 sm:text-lg">
             <T k="Cada kit trae 30 plantillas de Canva en español (22 posts, 6 historias y 2 portadas) y 60 textos para copiar. Funciona con Canva gratis. Pagas una vez y descargas al instante." />
           </p>
           <p className="mt-4 text-sm font-semibold text-gold">
             <T k="Precio de lanzamiento: $19 (normal $27). El código se aplica solo." />
           </p>
-          <a href="#estudio" className="mt-6 inline-flex min-h-11 items-center rounded-full border border-gold px-6 font-semibold text-gold hover:bg-gold hover:text-black">
+          <a href="#estudio" className="mt-6 inline-flex min-h-12 items-center rounded-full bg-gold px-7 text-sm font-bold text-black transition hover:scale-[1.04]">
             <T k="Ver la Colección Negro y Oro ↓" />
           </a>
-        </Reveal>
+        </div>
+      </header>
 
+      <div className="container-px mx-auto max-w-content">
         <Reveal delay={0.1}>
           <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {kits.map((k) => (
