@@ -21,3 +21,28 @@ body{font-family:Noto,system-ui,sans-serif}
 @media (max-width:600px){.gallery--stack .gallery__item{width:58vw;height:77vw;border-radius:12px}.gallery--stack{gap:1rem}}
 .cta__title{margin:0;font-size:clamp(2.5rem,8vw,6rem);font-family:Serif,serif;font-style:italic;font-weight:400}
 .cta .cta__link{border-color:#d9b36c;background:#d9b36c;color:#0a0a0a;font-weight:700}
+/* Computador: tipografía grande y sin vacíos */
+@media (min-width:900px){
+:root{font-size:clamp(18px,1.3vw,26px)}
+.frame{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:2.5rem;padding:1.6rem 4vw;font-size:1rem}
+.frame #lang{margin-left:auto}
+.project{max-width:none;padding:0 4vw;margin:9vh 0;column-gap:4vw}
+.project--intro{margin:2vh 0 6vh;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:'title title' 'label-name label-date' 'name date' 'label-mission label-mission' 'mission mission';row-gap:.3rem}
+.project__title{font-size:min(13.2vw,25vh);line-height:.9;margin:2vh 0 5vh}
+.project__title-line{display:inline-block;margin-right:.22em}
+.project__label--mission{margin-top:4vh}
+.project__mission{display:grid;grid-template-columns:1fr 1fr;gap:4vw}
+.project__mission p{font-size:clamp(1.3rem,1.9vw,2.3rem);line-height:1.35;color:var(--color-text)}
+.project--details,.project--details.project--right,.project--details.project--left{grid-template-columns:5fr 6fr;grid-template-areas:'label-default paragraph';justify-content:stretch;align-items:start;border-top:1px solid rgba(244,242,238,.18);padding-top:5vh}
+.project__heading{font-size:clamp(2.6rem,5vw,6rem);line-height:1;letter-spacing:-.02em;margin:0}
+.project--details p{max-width:none;font-size:clamp(1.3rem,2vw,2.4rem);line-height:1.35;color:var(--color-text)}
+.gallery-wrap{margin:14vh auto}
+.gallery-wrap--dense{margin:0}
+.caption{font-size:clamp(1.6rem,2.6vw,3.2rem)}
+}
+@media (min-width:900px){
+.project--intro .project__label--name,.project--intro .project__label--date,.project--intro .project__name,.project--intro .project__date,.project--intro .project__label--mission{display:none}
+.project--intro{grid-template-areas:'title title' 'mission mission';margin:0 0 8vh}
+.project--intro .project__title{font-size:min(15.3vw,31vh);margin:3vh 0 5vh}
+.project--intro .project__title-line{display:block;margin:0}
+}
